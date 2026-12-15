@@ -2,13 +2,13 @@ import { Button } from 'components/Button';
 import { Footer } from 'components/Footer';
 import { Heading } from 'components/Heading';
 import { Icon } from 'components/Icon';
-import { Input } from 'components/Input';
 import { Meta } from 'components/Meta';
 import { socialLinks } from 'components/Navbar/navData';
 import { Section } from 'components/Section';
 import { Text } from 'components/Text';
 import { tokens } from 'components/ThemeProvider/theme';
 import { Transition } from 'components/Transition';
+import { VisuallyHidden } from 'components/VisuallyHidden';
 import { useFormInput } from 'hooks';
 import { useRef, useState } from 'react';
 import { classes, cssProps, msToNum, numToMs } from 'utils/style';
@@ -26,6 +26,12 @@ export const Contact = () => {
   const [statusError, setStatusError] = useState('');
   const [copied, setCopied] = useState(false);
   const initDelay = tokens.base.durationS;
+  // Field errors show below the sentence instead of being spread onto the DOM.
+  const { error: emailError, ...emailProps } = email;
+  const { error: messageError, ...messageProps } = message;
+  const fieldError = emailError
+    ? `Your email: ${emailError}`
+    : messageError && `Message: ${messageError}`;
 
   const onSubmit = async event => {
     event.preventDefault();
@@ -93,73 +99,59 @@ export const Contact = () => {
 
           return (
             <div className={styles.layout}>
-              <div className={styles.details}>
-                <Heading {...reveal(0, styles.title)} level={2} as="h1">
-                  Let&#8217;s talk
-                </Heading>
-                <Text {...reveal(1, styles.lead)} size="l" as="p">
-                  Open to developer and data roles. Based in Dhaka, Bangladesh.
-                </Text>
-                <div {...reveal(2, styles.email)}>
-                  <a className={styles.emailLink} href={`mailto:${emailAddress}`}>
-                    {emailAddress}
-                  </a>
-                  <Button
-                    secondary
-                    className={styles.copy}
-                    icon={copied ? 'check' : 'copy'}
-                    onClick={onCopy}
-                    aria-label="Copy email address"
-                  >
-                    {copied ? 'Copied' : 'Copy'}
-                  </Button>
-                </div>
-                <Button {...reveal(3)} secondary icon="arrowRight" href={cvUrl} download>
-                  Download CV
-                </Button>
-                <ul {...reveal(4, styles.socials)}>
-                  {socialLinks.map(({ label, url, icon }) => (
-                    <li key={label}>
-                      <a
-                        className={styles.social}
-                        href={url}
-                        aria-label={label}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Icon icon={icon} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
               <form
                 action="https://formspree.io/f/xeqyplov"
                 className={styles.form}
                 method="post"
                 onSubmit={onSubmit}
               >
-                <Heading {...reveal(1, styles.formTitle)} level={4} as="h2">
-                  Or send a message
-                </Heading>
-                <Input
-                  required
-                  {...reveal(2, styles.input)}
-                  autoComplete="email"
-                  label="Your email"
-                  type="email"
-                  maxLength={512}
-                  {...email}
-                />
-                <Input
-                  required
-                  multiline
-                  {...reveal(3, styles.input)}
-                  autoComplete="off"
-                  label="Message"
-                  maxLength={4096}
-                  {...message}
-                />
+                <VisuallyHidden as="h1">Contact</VisuallyHidden>
+                <div className={styles.sentence}>
+                  <span {...reveal(0, styles.words)}>Hi Shoaib, I&#8217;m</span>{' '}
+                  <input
+                    required
+                    {...reveal(1, styles.field)}
+                    type="email"
+                    autoComplete="email"
+                    aria-label="Your email"
+                    aria-invalid={!!emailError}
+                    aria-describedby={fieldError ? 'contact-field-error' : undefined}
+                    placeholder="your@email.com"
+                    maxLength={512}
+                    {...emailProps}
+                  />{' '}
+                  <span {...reveal(2, styles.words)}>
+                    and I&#8217;d like to talk about
+                  </span>{' '}
+                  <textarea
+                    required
+                    rows={1}
+                    {...reveal(3, classes(styles.field, styles.message))}
+                    autoComplete="off"
+                    aria-label="Message"
+                    aria-invalid={!!messageError}
+                    aria-describedby={fieldError ? 'contact-field-error' : undefined}
+                    placeholder="a role or a project"
+                    maxLength={4096}
+                    {...messageProps}
+                  />{' '}
+                  <Button
+                    {...reveal(4, styles.button)}
+                    data-sending={sending}
+                    disabled={sending}
+                    loading={sending}
+                    loadingText="Sending..."
+                    icon="send"
+                    type="submit"
+                  >
+                    Send
+                  </Button>
+                </div>
+                {fieldError && (
+                  <p className={styles.fieldError} id="contact-field-error" role="alert">
+                    {fieldError}
+                  </p>
+                )}
                 <Transition in={statusError} timeout={msToNum(tokens.base.durationM)}>
                   {errorStatus => (
                     <div
@@ -178,18 +170,42 @@ export const Contact = () => {
                     </div>
                   )}
                 </Transition>
-                <Button
-                  {...reveal(4, styles.button)}
-                  data-sending={sending}
-                  disabled={sending}
-                  loading={sending}
-                  loadingText="Sending..."
-                  icon="send"
-                  type="submit"
-                >
-                  Send message
-                </Button>
+                <Text {...reveal(5, styles.lead)} as="p">
+                  Open to developer and data roles, and freelance projects. Based in
+                  Dhaka, Bangladesh.
+                </Text>
               </form>
+              <div {...reveal(6, styles.rail)}>
+                <a className={styles.emailLink} href={`mailto:${emailAddress}`}>
+                  {emailAddress}
+                </a>
+                <Button
+                  secondary
+                  icon={copied ? 'check' : 'copy'}
+                  onClick={onCopy}
+                  aria-label="Copy email address"
+                >
+                  {copied ? 'Copied' : 'Copy'}
+                </Button>
+                <Button secondary icon="arrowDown" href={cvUrl} download>
+                  Download CV
+                </Button>
+                <ul className={styles.socials}>
+                  {socialLinks.map(({ label, url, icon }) => (
+                    <li key={label}>
+                      <a
+                        className={styles.social}
+                        href={url}
+                        aria-label={label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Icon icon={icon} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           );
         }}

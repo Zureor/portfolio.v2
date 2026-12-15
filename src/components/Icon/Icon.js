@@ -27,7 +27,13 @@ const brand = Glyph => {
   return BrandIcon;
 };
 
+// Points down for downloads.
+const ArrowDown = ({ style, ...props }) => (
+  <ArrowRight style={{ transform: 'rotate(90deg)', ...style }} {...props} />
+);
+
 export const icons = {
+  arrowDown: ArrowDown,
   arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
   check: Check,
