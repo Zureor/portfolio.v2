@@ -11,7 +11,7 @@ import { tokens } from 'components/ThemeProvider/theme';
 import { Transition } from 'components/Transition';
 import { useFormInput } from 'hooks';
 import { useRef, useState } from 'react';
-import { cssProps, msToNum, numToMs } from 'utils/style';
+import { classes, cssProps, msToNum, numToMs } from 'utils/style';
 import styles from './Contact.module.css';
 
 const emailAddress = 'ev1shoaib@gmail.com';
@@ -25,6 +25,7 @@ export const Contact = () => {
   const [complete, setComplete] = useState(false);
   const [statusError, setStatusError] = useState('');
   const [copied, setCopied] = useState(false);
+  const initDelay = tokens.base.durationS;
 
   const onSubmit = async event => {
     event.preventDefault();
@@ -82,106 +83,116 @@ export const Contact = () => {
         description="Contact Md. Shoaib Rana about developer and data roles: email, CV, GitHub, LinkedIn or a message."
       />
       <Transition unmount in={!complete} timeout={1600}>
-        {(visible, status) => (
-          <div className={styles.layout} data-status={status}>
-            <div className={styles.details}>
-              <Heading className={styles.title} level={2} as="h1">
-                Let&#8217;s talk
-              </Heading>
-              <Text className={styles.lead} size="l" as="p">
-                Open to developer and data roles. Based in Dhaka, Bangladesh.
-              </Text>
-              <div className={styles.email}>
-                <a className={styles.emailLink} href={`mailto:${emailAddress}`}>
-                  {emailAddress}
-                </a>
-                <Button
-                  secondary
-                  className={styles.copy}
-                  icon={copied ? 'check' : 'copy'}
-                  onClick={onCopy}
-                  aria-label="Copy email address"
-                >
-                  {copied ? 'Copied' : 'Copy'}
-                </Button>
-              </div>
-              <Button secondary icon="arrowRight" href={cvUrl} download>
-                Download CV
-              </Button>
-              <ul className={styles.socials}>
-                {socialLinks.map(({ label, url, icon }) => (
-                  <li key={label}>
-                    <a
-                      className={styles.social}
-                      href={url}
-                      aria-label={label}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Icon icon={icon} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <form
-              action="https://formspree.io/f/xeqyplov"
-              className={styles.form}
-              method="post"
-              onSubmit={onSubmit}
-            >
-              <Heading className={styles.formTitle} level={4} as="h2">
-                Or send a message
-              </Heading>
-              <Input
-                required
-                className={styles.input}
-                autoComplete="email"
-                label="Your email"
-                type="email"
-                maxLength={512}
-                {...email}
-              />
-              <Input
-                required
-                multiline
-                className={styles.input}
-                autoComplete="off"
-                label="Message"
-                maxLength={4096}
-                {...message}
-              />
-              <Transition in={statusError} timeout={msToNum(tokens.base.durationM)}>
-                {errorStatus => (
-                  <div
-                    className={styles.formError}
-                    data-status={errorStatus}
-                    style={cssProps({
-                      height: errorStatus ? errorRef.current?.offsetHeight : 0,
-                    })}
+        {(visible, status) => {
+          // Each item slides up in turn, 100ms after the one before it.
+          const reveal = (order, className) => ({
+            className: classes(styles.reveal, className),
+            'data-status': status,
+            style: getDelay(tokens.base.durationXS, initDelay, order * 0.5),
+          });
+
+          return (
+            <div className={styles.layout}>
+              <div className={styles.details}>
+                <Heading {...reveal(0, styles.title)} level={2} as="h1">
+                  Let&#8217;s talk
+                </Heading>
+                <Text {...reveal(1, styles.lead)} size="l" as="p">
+                  Open to developer and data roles. Based in Dhaka, Bangladesh.
+                </Text>
+                <div {...reveal(2, styles.email)}>
+                  <a className={styles.emailLink} href={`mailto:${emailAddress}`}>
+                    {emailAddress}
+                  </a>
+                  <Button
+                    secondary
+                    className={styles.copy}
+                    icon={copied ? 'check' : 'copy'}
+                    onClick={onCopy}
+                    aria-label="Copy email address"
                   >
-                    <div className={styles.formErrorContent} ref={errorRef}>
-                      <div className={styles.formErrorMessage}>
-                        <Icon className={styles.formErrorIcon} icon="error" />
-                        {statusError}
+                    {copied ? 'Copied' : 'Copy'}
+                  </Button>
+                </div>
+                <Button {...reveal(3)} secondary icon="arrowRight" href={cvUrl} download>
+                  Download CV
+                </Button>
+                <ul {...reveal(4, styles.socials)}>
+                  {socialLinks.map(({ label, url, icon }) => (
+                    <li key={label}>
+                      <a
+                        className={styles.social}
+                        href={url}
+                        aria-label={label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Icon icon={icon} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <form
+                action="https://formspree.io/f/xeqyplov"
+                className={styles.form}
+                method="post"
+                onSubmit={onSubmit}
+              >
+                <Heading {...reveal(1, styles.formTitle)} level={4} as="h2">
+                  Or send a message
+                </Heading>
+                <Input
+                  required
+                  {...reveal(2, styles.input)}
+                  autoComplete="email"
+                  label="Your email"
+                  type="email"
+                  maxLength={512}
+                  {...email}
+                />
+                <Input
+                  required
+                  multiline
+                  {...reveal(3, styles.input)}
+                  autoComplete="off"
+                  label="Message"
+                  maxLength={4096}
+                  {...message}
+                />
+                <Transition in={statusError} timeout={msToNum(tokens.base.durationM)}>
+                  {errorStatus => (
+                    <div
+                      className={styles.formError}
+                      data-status={errorStatus}
+                      style={cssProps({
+                        height: errorStatus ? errorRef.current?.offsetHeight : 0,
+                      })}
+                    >
+                      <div className={styles.formErrorContent} ref={errorRef}>
+                        <div className={styles.formErrorMessage}>
+                          <Icon className={styles.formErrorIcon} icon="error" />
+                          {statusError}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
-              </Transition>
-              <Button
-                className={styles.button}
-                disabled={sending}
-                loading={sending}
-                loadingText="Sending..."
-                icon="send"
-                type="submit"
-              >
-                Send message
-              </Button>
-            </form>
-          </div>
-        )}
+                  )}
+                </Transition>
+                <Button
+                  {...reveal(4, styles.button)}
+                  data-sending={sending}
+                  disabled={sending}
+                  loading={sending}
+                  loadingText="Sending..."
+                  icon="send"
+                  type="submit"
+                >
+                  Send message
+                </Button>
+              </form>
+            </div>
+          );
+        }}
       </Transition>
       <Transition unmount in={complete}>
         {(visible, status) => (

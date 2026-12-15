@@ -17,18 +17,6 @@
   width: 100%;
   max-width: var(--maxWidthL);
   padding: var(--space4XL) 0;
-  opacity: 1;
-  transition: opacity var(--durationM) ease;
-
-  @media (--mediaUseMotion) {
-    &:global {
-      animation: fadeIn var(--durationL) ease forwards;
-    }
-  }
-
-  &[data-status='exiting'] {
-    opacity: 0;
-  }
 
   @media (--mediaTablet) {
     grid-template-columns: minmax(0, 1fr);
@@ -38,6 +26,37 @@
 
   @media (--mediaMobile) {
     padding: var(--space5XL) 0 var(--space2XL);
+  }
+}
+
+/* The old entrance: each item slides up and fades in after its --delay,
+   and slides up and out when the form is swapped for "Message Sent". */
+.reveal {
+  transition-property: opacity;
+  transition-timing-function: var(--bezierFastoutSlowin);
+  transition-duration: var(--durationXL);
+  transition-delay: var(--delay);
+  opacity: 0;
+
+  @media (--mediaUseMotion) {
+    transition-property: transform, opacity;
+    transform: translate3d(0, var(--space3XL), 0);
+  }
+
+  &[data-status='entering'],
+  &[data-status='entered'] {
+    transform: none;
+    opacity: 1;
+  }
+
+  &[data-status='exiting'] {
+    transition-duration: var(--durationM);
+    transition-delay: 0s;
+    opacity: 0;
+
+    @media (--mediaUseMotion) {
+      transform: translate3d(0, calc(var(--space2XL) * -1), 0);
+    }
   }
 }
 
@@ -92,7 +111,6 @@
   width: 48px;
   height: 48px;
   border: 1px solid rgb(var(--rgbText) / 0.15);
-  border-radius: 50%;
   color: rgb(var(--rgbText) / 0.8);
   transition:
     color var(--durationS) ease,
@@ -123,6 +141,19 @@
 
 .button {
   margin-top: var(--spaceXL);
+
+  &[data-sending='true'] svg {
+    transition:
+      transform var(--bezierFastoutSlowin) var(--durationXL),
+      opacity var(--durationS) ease var(--durationS);
+    transform: translate3d(var(--space5XL), 0, 0);
+    opacity: 0;
+
+    @media (--mediaReduceMotion) {
+      transition-property: opacity;
+      transform: none;
+    }
+  }
 }
 
 .complete {
