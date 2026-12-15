@@ -1,0 +1,157 @@
+.notonlytv {
+  --hairline: rgb(var(--rgbText) / 0.12);
+  --hairlineSoft: rgb(var(--rgbText) / 0.07);
+}
+
+.section {
+  opacity: 0;
+
+  /* css-loader scopes keyframe identifiers per module, so a bare
+     `animation: fadeIn` would never match the global keyframe and the section
+     would stay invisible. */
+  &:global {
+    animation: fadeIn var(--durationXL) ease 400ms forwards;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceS);
+  margin: var(--spaceXL) 0;
+  padding-left: var(--spaceL);
+  border-left: 2px solid rgb(var(--rgbPrimary));
+}
+
+.statFigure {
+  margin: 0;
+  font-size: var(--fontSizeH2);
+  font-weight: var(--fontWeightMedium);
+  line-height: 1;
+  color: var(--colorTextTitle);
+}
+
+.statCopy {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--fontSizeBodyS);
+  line-height: var(--lineHeightBody);
+  color: rgb(var(--rgbText) / 0.7);
+}
+
+.ledger {
+  margin: 0 0 var(--spaceXL);
+  padding: 0;
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--space2XL);
+  padding: var(--spaceM) 0;
+  align-items: baseline;
+
+  & + & {
+    border-top: 1px solid var(--hairlineSoft);
+  }
+
+  & dt {
+    margin: 0;
+    font-family: var(--monoFontStack);
+    font-size: var(--fontSizeBodyM);
+    color: rgb(var(--rgbPrimary));
+  }
+
+  & dd {
+    margin: 0;
+    font-size: var(--fontSizeBodyS);
+    line-height: var(--lineHeightBody);
+    color: rgb(var(--rgbText) / 0.75);
+  }
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceXS);
+  }
+}
+
+/* The rows stay at `l` so the ledger, figure and status grid keep the full
+   measure, but prose needs a readable line. `--maxWidthM` is what every other
+   project page's body copy gets via `ProjectTextRow width="m"`, so this lands
+   on the same measure instead of a number picked by eye. A `ch` value is no
+   good here: this font's `0` is wide enough that 70ch exceeds the column. */
+.prose {
+  max-width: var(--maxWidthM);
+}
+
+.statusGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space2XL);
+  margin-top: var(--spaceL);
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceXL);
+  }
+}
+
+.statusHeading {
+  margin: 0 0 var(--spaceM);
+  padding-bottom: var(--spaceS);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--monoFontStack);
+  font-size: var(--fontSizeBodyXS);
+  font-weight: var(--fontWeightRegular);
+  letter-spacing: 0.04em;
+  color: rgb(var(--rgbPrimary));
+}
+
+.statusList {
+  margin: 0;
+  padding-left: var(--spaceL);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceS);
+  font-size: var(--fontSizeBodyS);
+  line-height: var(--lineHeightBody);
+  color: rgb(var(--rgbText) / 0.75);
+}
+
+/* Screenshots get a frame and a soft shadow so the dark app frames keep an
+   edge against the dark theme. */
+.screenshot {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 24px 64px rgb(0 0 0 / 0.18);
+}
+
+.mascot {
+  display: flex;
+  align-items: center;
+  gap: var(--spaceXL);
+  margin: var(--spaceXL) 0 0;
+
+  @media (--mediaMobile) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.mascotImage {
+  flex: 0 0 auto;
+  width: 240px;
+
+  @media (--mediaMobile) {
+    width: 60%;
+  }
+}
+
+.mascotCaption {
+  max-width: 32ch;
+  font-size: var(--fontSizeBodyS);
+  line-height: var(--lineHeightBody);
+  color: rgb(var(--rgbText) / 0.7);
+}
