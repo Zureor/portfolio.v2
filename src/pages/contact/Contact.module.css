@@ -307,6 +307,8 @@
 }
 
 .footer {
+  /* The shared footer is 100vw; inside this padded section that overflows sideways. */
+  width: 100%;
   opacity: 0;
 
   &:global {
