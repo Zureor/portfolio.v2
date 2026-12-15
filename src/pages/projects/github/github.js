@@ -1,3 +1,9 @@
+import campushubTexture from 'assets/campushub/homepage-dark-1280.webp';
+import campushubTextureLarge from 'assets/campushub/homepage-dark-2048.webp';
+import campushubTexturePlaceholder from 'assets/campushub/homepage-dark-placeholder.jpg';
+import sliceTextureLarge from 'assets/slice-app-2048.webp';
+import sliceTexturePlaceholder from 'assets/slice-app-placeholder.jpg';
+import sliceTexture from 'assets/slice-app-1280.webp';
 import ulms_back from 'assets/projects/ULMS_Back.webp';
 import ulms_back_placeholder from 'assets/projects/ULMS_Back-placeholder.jpg';
 import ulms from 'assets/projects/ULMS.webp';
@@ -69,7 +75,7 @@ const HyperspeedBackground = () => {
 };
 
 const description =
-  'These are small projects I’ve worked on over the years—some for university assignments, others just for fun. They weren’t built for commercial use, but they helped me learn a lot and explore different tools and ideas.';
+  'Smaller and earlier projects I’ve worked on over the years: university platforms, a storefront, assignments and things built for fun. Each one taught me a tool or an idea I still use.';
 //const roles = ['User Research', 'Interface Design', 'Backend Development'];
 
 export const github = () => {
@@ -109,7 +115,61 @@ export const github = () => {
             </Depth>
           </ProjectSectionContent>
         </ProjectSection>
+        <ProjectSection light>
+          <ProjectSectionContent>
+            <ProjectTextRow>
+              <ProjectSectionHeading>SEU CampusHub</ProjectSectionHeading>
+              <ProjectSectionText>
+                An event management platform for Southeast University students and
+                administrators: discover, register for and manage campus events.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                <Button
+                  secondary
+                  iconHoverShift
+                  icon="chevronRight"
+                  href="/projects/campushub"
+                >
+                  View project
+                </Button>
+              </ProjectSectionText>
+            </ProjectTextRow>
+            <Image
+              srcSet={[campushubTexture, campushubTextureLarge]}
+              placeholder={campushubTexturePlaceholder}
+              alt="SEU CampusHub homepage."
+              sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
+            />
+          </ProjectSectionContent>
+        </ProjectSection>
         <ProjectSection>
+          <ProjectSectionContent>
+            <ProjectTextRow>
+              <ProjectSectionHeading>Zahoor</ProjectSectionHeading>
+              <ProjectSectionText>
+                A Bangladeshi e-commerce site, curating a wide selection of products for
+                customers nationwide.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                <Button
+                  secondary
+                  iconHoverShift
+                  icon="chevronRight"
+                  href="/projects/zahoor"
+                >
+                  View project
+                </Button>
+              </ProjectSectionText>
+            </ProjectTextRow>
+            <Image
+              srcSet={[sliceTexture, sliceTextureLarge]}
+              placeholder={sliceTexturePlaceholder}
+              alt="Zahoor homepage."
+              sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
+            />
+          </ProjectSectionContent>
+        </ProjectSection>
+        <ProjectSection light>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.sidebarImages}>
               <Image
@@ -154,7 +214,7 @@ export const github = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-        <ProjectSection light>
+        <ProjectSection>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Student Dashboard</ProjectSectionHeading>
@@ -197,7 +257,7 @@ export const github = () => {
           </ProjectSectionColumns>
         </ProjectSection>
 
-        <ProjectSection>
+        <ProjectSection light>
           <ProjectSectionContent>
             <ProjectTextRow>
               <ProjectSectionHeading>Portfolio Website</ProjectSectionHeading>
@@ -236,7 +296,7 @@ export const github = () => {
             />
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection light>
+        <ProjectSection>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.sidebarImages}>
               <Image
@@ -276,7 +336,7 @@ export const github = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-        <ProjectSection>
+        <ProjectSection light>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Monty Expense Tracker</ProjectSectionHeading>
@@ -307,7 +367,7 @@ export const github = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-        <ProjectSection light>
+        <ProjectSection>
           <ProjectSectionContent>
             <ProjectTextRow width="m">
               <ProjectSectionHeading>InvenTrack</ProjectSectionHeading>
