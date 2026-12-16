@@ -43,7 +43,8 @@ async function addPost(post) {
   if (process.env.NODE_ENV === 'production' && frontmatter.draft) return;
 
   const path = post.replace('src/posts', '/articles').replace('.mdx', '/');
-  const lastmod = lastCommitDate(post) || String(frontmatter.date).slice(0, 10);
+  // Articles carry their own dates; editing one never makes it look newer.
+  const lastmod = String(frontmatter.updated || frontmatter.date).slice(0, 10);
 
   return urlEntry(path, lastmod);
 }
