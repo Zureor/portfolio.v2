@@ -29,7 +29,7 @@ import styles from './Zahoor.module.css';
 
 const title = 'Zahoor';
 const description =
-  'I designed and developed the online store for Zahoor, a Bangladeshi fashion boutique: a WordPress and WooCommerce site built around shopping on a phone, plus the design for a product-management app.';
+  'I designed and built the online store for Zahoor, a Bangladeshi fashion boutique: a WordPress and WooCommerce site made for shopping on a phone, plus the design for a product-management app. The store ran through 2024; the business has since closed, and this case study is an archive of the work.';
 const roles = ['User Research', 'Interface Design', 'Backend Development'];
 
 export const Zahoor = () => {
@@ -37,7 +37,7 @@ export const Zahoor = () => {
     <Fragment>
       <Meta
         title="Zahoor: Fashion E-commerce Website"
-        description="Case study: a mobile-first WordPress and WooCommerce store for Zahoor, a Bangladeshi fashion boutique, plus a product-management app design."
+        description="Archived case study: the mobile-first WordPress and WooCommerce store I built for Zahoor, a Bangladeshi fashion boutique that has since closed, plus a product-management app design."
         schema={{
           '@type': 'CreativeWork',
           name: title,
@@ -120,14 +120,14 @@ export const Zahoor = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>Built for shopping on a phone</ProjectSectionHeading>
               <ProjectSectionText>
-                On mobile the store keeps its main actions in a fixed bottom bar: Home,
+                On mobile the store kept its main actions in a fixed bottom bar: Home,
                 Wishlist, Search, Cart and Contact, with a chat button within reach of the
-                thumb. Nothing important sits behind the menu.
+                thumb. Nothing important sat behind the menu.
               </ProjectSectionText>
               <ProjectSectionText>
-                Categories branch into the cuts customers actually shop by. Women&apos;s
-                wear, for example, opens on kurta, co-ord set, salwar kameez and
-                partywear. Seasonal campaigns such as the Eid Fest 2024 sale run as
+                Categories branched into the cuts customers actually shopped by.
+                Women&apos;s wear, for example, opened on kurta, co-ord set, salwar kameez
+                and partywear. Seasonal campaigns such as the Eid Fest 2024 sale ran as
                 full-width banners at the top of the homepage, above the featured
                 products.
               </ProjectSectionText>
