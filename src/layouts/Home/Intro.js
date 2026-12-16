@@ -89,7 +89,7 @@ export function Intro({ id, sectionRef, disciplines, scrollIndicatorHidden, ...r
             {showSphere && <DisplacementSphere />}
             <header className={styles.text}>
               <h1 className={styles.name} data-visible={visible} id={titleId}>
-                <DecoderText text="Md. Shoaib Rana" delay={300} />
+                <DecoderText text="Shoaib Rana" delay={300} />
               </h1>
               <Heading level={0} as="div" className={styles.title}>
                 <VisuallyHidden as="h2" className={styles.label}>

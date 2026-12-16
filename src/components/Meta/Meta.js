@@ -2,7 +2,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 
 const siteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL;
-const name = 'Md. Shoaib Rana';
+const name = 'Shoaib Rana';
 const twitterHandle = '@evanahmedshoaib';
 const defaultOgImage = `${siteUrl}/social-image.png`;
 
@@ -10,7 +10,17 @@ const person = {
   '@type': 'Person',
   '@id': `${siteUrl}/#person`,
   name,
-  alternateName: ['Shoaib', 'evanahmedshoaib', 'Zureor'],
+  // Never shown: links the CV and the paper's credit ("Rana, M. S.") to this site.
+  alternateName: [
+    'Md. Shoaib Rana',
+    'Md Shoaib Rana',
+    'Shoaib',
+    'evanahmedshoaib',
+    'Zureor',
+  ],
+  givenName: 'Shoaib',
+  familyName: 'Rana',
+  image: `${siteUrl}/static/shoaib-rana.jpg`,
   url: `${siteUrl}/`,
   jobTitle: 'Packaging Infrastructure System Developer',
   worksFor: {
@@ -34,6 +44,7 @@ const person = {
     'https://x.com/evanahmedshoaib',
     'https://www.facebook.com/evanahmedshoaib/',
     'https://www.instagram.com/absolutely_not_shoaib',
+    'https://orcid.org/0009-0003-4017-1920',
   ],
 };
 
@@ -49,6 +60,7 @@ const website = {
 /**
  * Page head: title, description, canonical, Open Graph, Twitter and JSON-LD.
  * `schema` adds page-specific JSON-LD node(s) to the site-wide Person + WebSite graph.
+ * `nameFirst` puts the name before the page title (the homepage, for name searches).
  */
 export const Meta = ({
   title,
@@ -58,10 +70,12 @@ export const Meta = ({
   publishedTime,
   noindex = false,
   schema,
+  nameFirst = false,
 }) => {
   const { asPath } = useRouter();
   const url = `${siteUrl}${asPath.split(/[?#]/)[0]}`;
-  const titleText = title ? `${title} – ${name}` : name;
+  let titleText = name;
+  if (title) titleText = nameFirst ? `${name} – ${title}` : `${title} – ${name}`;
   const descriptionText = description.replace(/\s+/g, ' ').trim();
 
   const pageNodes = [].concat(schema || []).map(node => ({
