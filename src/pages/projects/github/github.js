@@ -1,3 +1,12 @@
+import primarkDashboard from 'assets/projects/primark-dashboard-1280.webp';
+import primarkDashboardLarge from 'assets/projects/primark-dashboard-2000.webp';
+import primarkDashboardPlaceholder from 'assets/projects/primark-dashboard-placeholder.jpg';
+import primarkKpi from 'assets/projects/primark-kpi-1280.webp';
+import primarkKpiLarge from 'assets/projects/primark-kpi-2000.webp';
+import primarkKpiPlaceholder from 'assets/projects/primark-kpi-placeholder.jpg';
+import matalanSupply from 'assets/projects/matalan-supply-1280.webp';
+import matalanSupplyLarge from 'assets/projects/matalan-supply-2000.webp';
+import matalanSupplyPlaceholder from 'assets/projects/matalan-supply-placeholder.jpg';
 import matalanTools from 'assets/projects/matalan-tools-1280.webp';
 import matalanToolsLarge from 'assets/projects/matalan-tools-1600.webp';
 import matalanToolsPlaceholder from 'assets/projects/matalan-tools-placeholder.jpg';
@@ -68,7 +77,7 @@ const HyperspeedBackground = () => {
 };
 
 const description =
-  'Tools I built for PAC-D’s clients, plus earlier work from university and freelance: an events platform, a storefront, a library system and a grades dashboard.';
+  'Tools I built for PAC-D’s clients Primark and Matalan, plus earlier work from university and freelance: an events platform, a storefront, a library system and a grades dashboard.';
 //const roles = ['User Research', 'Interface Design', 'Backend Development'];
 
 export const github = () => {
@@ -82,6 +91,67 @@ export const github = () => {
         <HyperspeedBackground />
         <ProjectHeader title="Other Projects" description={description} />
         <ProjectSection padding="top">
+          <ProjectSectionContent>
+            <ProjectTextRow>
+              <ProjectSectionHeading>
+                Primark Compliance Report Generator
+              </ProjectSectionHeading>
+              <ProjectSectionText>
+                Every month PAC-D reports on packaging compliance for Primark&#8217;s
+                suppliers: around 150 of them, across Bangladesh, China, Turkey, Morocco,
+                India, Pakistan, Sri Lanka, Vietnam and more. I first built the reports in
+                Excel, then moved them to Power BI, where automating them was a struggle,
+                then to Python scripts.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                The version the team uses now is a web dashboard. They load the
+                month&#8217;s transactions, check compliance by country, supplier and
+                factory, and generate each supplier&#8217;s PDF report, a summary workbook
+                and a KPI report. The app then emails every supplier their own report, so
+                nobody sends 150 emails by hand. PAC-D internal software.
+              </ProjectSectionText>
+            </ProjectTextRow>
+            <Image
+              srcSet={[primarkDashboard, primarkDashboardLarge]}
+              placeholder={primarkDashboardPlaceholder}
+              alt="Primark compliance dashboard: average compliance, supplier and factory counts, compliance by country for the month and by month, and lines by origin country."
+              sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
+            />
+            <Image
+              srcSet={[primarkKpi, primarkKpiLarge]}
+              placeholder={primarkKpiPlaceholder}
+              alt="KPI dashboard in dark mode: reflected lines, suppliers and factories against the previous month, and monthly trends for the Bangladesh and China regions."
+              sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
+            />
+          </ProjectSectionContent>
+        </ProjectSection>
+        <ProjectSection light>
+          <ProjectSectionContent>
+            <ProjectTextRow>
+              <ProjectSectionHeading>Matalan Carton Supply Report</ProjectSectionHeading>
+              <ProjectSectionText>
+                The monthly report on cartons that Matalan&#8217;s packaging suppliers
+                ship. The first version replaced a macro-driven Excel workbook with a
+                small app: import the shipment trackers, catch suspicious dates before
+                they land, and build the summary, tracker and discrepancy reports as Excel
+                and PDF.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                The second version is a shared web app. It adds a live dashboard, rebate
+                rates that change by date, a check of the trackers against Matalan&#8217;s
+                own order records, and a comparison of the cartons each supplier was
+                allocated with what they collected. PAC-D internal software.
+              </ProjectSectionText>
+            </ProjectTextRow>
+            <Image
+              srcSet={[matalanSupply, matalanSupplyLarge]}
+              placeholder={matalanSupplyPlaceholder}
+              alt="Matalan Carton Supply Report dashboard: total, standard and custom cartons for the fiscal year, and quarterly carton sales by packaging supplier. Supplier names are blurred."
+              sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
+            />
+          </ProjectSectionContent>
+        </ProjectSection>
+        <ProjectSection>
           <ProjectSectionContent>
             <ProjectTextRow>
               <ProjectSectionHeading>Matalan Tools Hub</ProjectSectionHeading>
