@@ -49,7 +49,7 @@
     "deploy": "netlify deploy --prod",
     "deploy:preview": "netlify deploy",
     "start": "next start",
-    "test": "echo 'write some tests'",
+    "test": "node --test tests/",
     "lint": "eslint src scripts"
   },
   "browserslist": {
