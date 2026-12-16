@@ -1,0 +1,230 @@
+/* CV layout: a near copy of the original design, in the site's Gotham. */
+@page {
+  size: A4;
+  margin: 12mm 14mm 14mm;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --accent: #7a7424;
+  --rule: #1a1a1a;
+  --hair: #d9d9d9;
+  --label-col: 32mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: Gotham, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 30pt;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 5mm;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4mm;
+  border-top: 2px solid var(--rule);
+  padding: 2.5mm 0 3mm;
+}
+
+.contact-cell {
+  font-size: 8.75pt;
+}
+
+.contact-cell a {
+  color: var(--accent);
+}
+
+.contact-cell a[href^='mailto'],
+.contact-cell a[href^='tel'] {
+  color: var(--ink);
+}
+
+.contact-label,
+.label,
+.skills th,
+.org {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: 500;
+  /* No letter-spacing anywhere: Chrome then writes each glyph on its own, and
+     ATS parsers and search engines read "P R O F I L E". */
+  text-transform: uppercase;
+}
+
+.contact-label {
+  color: var(--muted);
+  margin-bottom: 0.5mm;
+}
+
+.section {
+  border-top: 2px solid var(--rule);
+  padding: 3mm 0 0.5mm;
+}
+
+.label {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2mm;
+}
+
+/* Profile and Skills put the label in the left column, like the dates. */
+.section.inline {
+  display: grid;
+  grid-template-columns: var(--label-col) 1fr;
+}
+
+.section.inline .label {
+  padding-right: 4mm;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--label-col) 1fr;
+  margin-bottom: 2.6mm;
+}
+
+h3,
+.org {
+  break-after: avoid;
+}
+
+li,
+.content p {
+  break-inside: avoid;
+}
+
+.date {
+  font-size: 8.5pt;
+  color: var(--muted);
+  padding-top: 0.6mm;
+}
+
+h3 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+h3 a {
+  color: var(--ink);
+}
+
+.org {
+  color: var(--accent);
+  margin: 0.5mm 0 1.2mm;
+}
+
+.org a {
+  color: var(--accent);
+}
+
+.content p + p {
+  margin-top: 1mm;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+ul {
+  list-style: none;
+}
+
+/* The dash is decoration; ATS parsers skip it either way. */
+li {
+  position: relative;
+  padding-left: 4.5mm;
+  margin-bottom: 0.5mm;
+}
+
+li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.skills {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.skills th,
+.skills td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1mm 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.skills th {
+  display: table-cell;
+  width: 36mm;
+  color: var(--muted);
+  padding-right: 4mm;
+}
+
+.skills tr:last-child th,
+.skills tr:last-child td {
+  border-bottom: none;
+}
+
+/* Education and Certifications, side by side. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8mm;
+  break-inside: avoid;
+}
+
+.content .meta {
+  margin-top: 0.3mm;
+  font-size: 8.5pt;
+  color: var(--muted);
+}
+
+/* Keep a section's label with its first row. */
+.label {
+  break-after: avoid;
+}
+
+.section {
+  break-inside: auto;
+}
+
+.project-link {
+  font-weight: 400;
+  font-size: 8.5pt;
+  color: var(--accent);
+}
+
+.row.single {
+  display: block;
+}

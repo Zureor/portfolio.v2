@@ -68,6 +68,7 @@ export const experience = [
   },
   {
     id: 'gamex',
+    cv: false, // Left off the CV to keep it to two pages; stays on the About page.
     period: '07/2022 - 04/2023',
     role: 'Junior Software Developer (Intern)',
     org: 'GameX Ltd',
@@ -78,6 +79,7 @@ export const experience = [
   },
   {
     id: 'itbd',
+    cv: false, // Left off the CV to keep it to two pages; stays on the About page.
     period: '11/2021 - 03/2022',
     role: 'Network Engineer (Intern)',
     org: 'IT Bangladesh',
@@ -240,7 +242,7 @@ export const certifications = [
 ];
 
 // Skills left off the CV to keep it to two pages. They stay on the About page.
-export const cvHiddenSkills = [];
+export const cvHiddenSkills = ['Canva', 'Cinema 4D', 'Unreal Engine', 'Photoshop & Lightroom'];
 
 // Case studies the CV links to. NotOnlyTV stays off the CV by choice.
 export const selectedProjects = [

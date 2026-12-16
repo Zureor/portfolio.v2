@@ -45,12 +45,13 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "node scripts/generate-cv.mjs && next build --webpack",
     "deploy": "netlify deploy --prod",
     "deploy:preview": "netlify deploy",
     "start": "next start",
     "test": "node --test tests/",
-    "lint": "eslint src scripts"
+    "lint": "eslint src scripts",
+    "cv": "node scripts/generate-cv.mjs"
   },
   "browserslist": {
     "production": [
