@@ -5,11 +5,8 @@ import settings from 'assets/notonlytv/settings.webp';
 import settingsSmall from 'assets/notonlytv/settings-sm.webp';
 import settingsPlaceholder from 'assets/notonlytv/settings-placeholder.jpg';
 import owl from 'assets/notonlytv/owl.webp';
-import owlSmall from 'assets/notonlytv/owl-sm.webp';
-import owlPlaceholder from 'assets/notonlytv/owl-placeholder.webp';
 import { Button } from 'components/Button';
 import { Footer } from 'components/Footer';
-import { Image } from 'components/Image';
 import { Meta } from 'components/Meta';
 import {
   ProjectContainer,
@@ -30,6 +27,24 @@ const description =
   'NotOnlyTV is an IPTV player for Android TV, Google TV, macOS and Windows, built around a shared Rust core and native interfaces. It plays the viewer’s own IPTV subscription and provides no channels.';
 const roles = ['Android TV', 'Rust', 'Supabase'];
 const siteUrl = 'https://notonlytv.ev1shoaib.com';
+const features = [
+  {
+    title: 'Movies & series',
+    text: 'Every film and series in the viewer’s subscription, browsable by category.',
+  },
+  {
+    title: 'Live TV with a guide',
+    text: 'Channels with what’s on now and next, and a full guide you move through with the remote.',
+  },
+  {
+    title: 'Reminders',
+    text: 'Pick a programme in the guide and get a reminder before it starts.',
+  },
+  {
+    title: 'Every screen',
+    text: 'Android TV, Google TV, macOS and Windows, all on one account.',
+  },
+];
 const wideSizes = `(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 90vw, 80vw`;
 
 export const NotOnlyTV = () => {
@@ -49,6 +64,7 @@ export const NotOnlyTV = () => {
         }}
       />
       <ProjectContainer className={styles.notonlytv}>
+        <img className={styles.owl} src={owl.src} alt="" aria-hidden />
         <ProjectHeader
           title={title}
           description={description}
@@ -84,6 +100,26 @@ export const NotOnlyTV = () => {
           </ProjectSectionContent>
         </ProjectSection>
         <ProjectSection className={styles.section} light>
+          <ProjectSectionContent>
+            <ProjectTextRow width="l" stretch>
+              <ProjectSectionHeading>What viewers get</ProjectSectionHeading>
+              <ul className={styles.features}>
+                {features.map(({ title, text }) => (
+                  <li key={title} className={styles.feature}>
+                    <h3 className={styles.featureTitle}>{title}</h3>
+                    <p className={styles.featureText}>{text}</p>
+                  </li>
+                ))}
+              </ul>
+              <ProjectSectionText className={styles.prose}>
+                Most IPTV players are built for a mouse and get slow on cheap or ageing
+                TV boxes. NotOnlyTV is designed around the remote first and built to stay
+                quick on older Android TV hardware.
+              </ProjectSectionText>
+            </ProjectTextRow>
+          </ProjectSectionContent>
+        </ProjectSection>
+        <ProjectSection className={styles.section}>
           <ProjectSectionContent>
             <ProjectTextRow width="l" stretch>
               <ProjectSectionHeading>
@@ -126,7 +162,7 @@ export const NotOnlyTV = () => {
             </ProjectTextRow>
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection className={styles.section}>
+        <ProjectSection className={styles.section} light>
           <ProjectSectionContent>
             <ProjectTextRow width="l" stretch>
               <ProjectSectionHeading>Catalogues of 300,000 items</ProjectSectionHeading>
@@ -152,7 +188,7 @@ export const NotOnlyTV = () => {
             </ProjectTextRow>
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection className={styles.section} light>
+        <ProjectSection className={styles.section}>
           <ProjectSectionContent>
             <ProjectTextRow width="l" stretch>
               <ProjectSectionHeading>
@@ -193,7 +229,7 @@ export const NotOnlyTV = () => {
             </ProjectTextRow>
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection className={styles.section}>
+        <ProjectSection className={styles.section} light>
           <ProjectSectionContent>
             <ProjectTextRow width="l" stretch>
               <ProjectSectionHeading>Built for the remote</ProjectSectionHeading>
@@ -208,22 +244,10 @@ export const NotOnlyTV = () => {
                 instead of a blank or black screen. The app adds no analytics or tracking
                 of its own.
               </ProjectSectionText>
-              <figure className={styles.mascot}>
-                <Image
-                  className={styles.mascotImage}
-                  srcSet={[owlSmall, owl]}
-                  placeholder={owlPlaceholder}
-                  alt="The NotOnlyTV owl mascot giving a thumbs up and holding a TV remote."
-                  sizes="(max-width: 696px) 60vw, 320px"
-                />
-                <figcaption className={styles.mascotCaption}>
-                  The NotOnlyTV owl, who appears across the apps and the website.
-                </figcaption>
-              </figure>
             </ProjectTextRow>
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection className={styles.section} light>
+        <ProjectSection className={styles.section}>
           <ProjectSectionContent>
             <ProjectImage
               className={styles.screenshot}
@@ -232,24 +256,6 @@ export const NotOnlyTV = () => {
               alt="NotOnlyTV settings on Windows: a parental lock with a PIN, and playback options for the live stream format and channel logos."
               sizes={wideSizes}
             />
-          </ProjectSectionContent>
-        </ProjectSection>
-        <ProjectSection className={styles.section}>
-          <ProjectSectionContent>
-            <ProjectTextRow width="l" stretch>
-              <ProjectSectionHeading>Running it solo</ProjectSectionHeading>
-              <ProjectSectionText className={styles.prose}>
-                The backend is Supabase: accounts and row-level security in Postgres, and
-                Edge Functions for the IPTV login, TV codes, account data, invoices and
-                payment webhooks. Premium is paid through NOWPayments; the webhook is
-                verified with an HMAC signature and is safe to receive twice. A scheduled
-                function emails a reminder 5 days before Premium runs out.
-              </ProjectSectionText>
-              <ProjectSectionText className={styles.prose}>
-                An owner-only admin page shows users, weekly revenue and the plan mix, and
-                lets me record manual changes. Every app updates itself from the website.
-              </ProjectSectionText>
-            </ProjectTextRow>
           </ProjectSectionContent>
         </ProjectSection>
         <ProjectSection className={styles.section} light>
