@@ -141,11 +141,6 @@
   }
 }
 
-.navIcon {
-  fill: currentColor;
-  transition: fill var(--durationM) ease;
-}
-
 .mobileNav {
   position: fixed;
   inset: 0;

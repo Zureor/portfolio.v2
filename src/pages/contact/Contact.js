@@ -4,6 +4,7 @@ import { Heading } from 'components/Heading';
 import { Icon } from 'components/Icon';
 import { Meta } from 'components/Meta';
 import { socialLinks } from 'components/Navbar/navData';
+import { SocialLink } from 'components/SocialLink';
 import { Section } from 'components/Section';
 import { Text } from 'components/Text';
 import { tokens } from 'components/ThemeProvider/theme';
@@ -191,17 +192,9 @@ export const Contact = () => {
                   Download CV
                 </Button>
                 <ul className={styles.socials}>
-                  {socialLinks.map(({ label, url, icon }) => (
-                    <li key={label}>
-                      <a
-                        className={styles.social}
-                        href={url}
-                        aria-label={label}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Icon icon={icon} />
-                      </a>
+                  {socialLinks.map(link => (
+                    <li key={link.label}>
+                      <SocialLink {...link} className={styles.social} />
                     </li>
                   ))}
                 </ul>
