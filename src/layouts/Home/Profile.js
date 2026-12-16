@@ -35,7 +35,7 @@ const ProfileText = ({ visible, titleId }) => (
       <DecoderText text="Greetings" start={visible} delay={500} />
     </Heading>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I'm Shoaib, a Computer Science graduate who designs and builds internal systems. At
+      I'm Shoaib, a systems developer who builds the internal tools a business runs on. At
       work I take the tasks people repeat by hand and rebuild them to run on their own:
       live dashboards on PostgreSQL, full web apps on AWS. My favourite job is finding a
       process someone has done by hand for years and making it disappear.

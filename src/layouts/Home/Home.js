@@ -17,6 +17,7 @@ import { Profile } from 'layouts/Home/Profile';
 import { ProjectSummary } from 'layouts/Home/ProjectSummary';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { summary } from 'data/career';
 import { getLenis } from 'hooks/useSmoothScroll';
 import { useEffect, useRef, useState } from 'react';
 import styles from './Home.module.css';
@@ -152,8 +153,8 @@ export const Home = () => {
     <div className={styles.home}>
       <Meta
         title="Systems Developer & Data Analyst"
-        description="Portfolio of Md. Shoaib Rana, a Computer Science graduate who designs
-          and builds internal systems, live dashboards and cloud-hosted web apps."
+        nameFirst
+        description={summary.slice(0, summary.indexOf('. ') + 1)}
       />
       <Intro
         id="intro"
