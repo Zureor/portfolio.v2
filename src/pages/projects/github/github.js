@@ -117,8 +117,8 @@ export const github = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>SEU CampusHub</ProjectSectionHeading>
               <ProjectSectionText>
-                An event management platform for Southeast University students and
-                administrators: discover, register for and manage campus events.
+                An events platform for Southeast University. Students find and register
+                for campus events, and administrators run them.
               </ProjectSectionText>
               <ProjectSectionText>
                 <Button
@@ -145,8 +145,8 @@ export const github = () => {
               <ProjectSectionHeading>Zahoor</ProjectSectionHeading>
               <ProjectSectionText>
                 An online store I designed and built for Zahoor, a Bangladeshi fashion
-                boutique. It ran through 2024; the business has since closed, and the
-                case study stays as an archive of the work.
+                boutique. The store ran through 2024. The business has since closed, and I
+                keep the case study as an archive.
               </ProjectSectionText>
               <ProjectSectionText>
                 <Button
@@ -190,14 +190,10 @@ export const github = () => {
                 University Library Management System
               </ProjectSectionHeading>
               <ProjectSectionText>
-                This University Library Management System is a handy web app that makes
-                library life easier for everyone. Students can quickly reserve the books
-                they need and keep track of any fines they might have. Librarians get a
-                simple way to manage books and handle reservations, while admins take care
-                of user accounts. There’s even a feature to add lots of books at once
-                using an API. It’s built with PHP and MySQL, with a clean HTML/CSS
-                frontend—basically, everything you need to keep the library running
-                smoothly!
+                Students reserve books and check their fines. Librarians manage the
+                catalogue and reservations, admins look after accounts, and a bulk import
+                pulls in many books at once from an API. I built it with PHP and MySQL
+                behind an HTML and CSS front end.
               </ProjectSectionText>
               <ProjectSectionText>
                 <Button
@@ -217,13 +213,10 @@ export const github = () => {
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Student Dashboard</ProjectSectionHeading>
               <ProjectSectionText>
-                This interactive student dashboard is developed using Excel Macros (VBA)
-                and provides a clear overview of academic performance. It includes a
-                visual representation of credit completion progress, a grade distribution
-                chart showing the count of each letter grade, and a combined graph
-                displaying semester-wise GPA, CGPA trends, and credit summary. The
-                dashboard offers a clean and efficient way for students to track their
-                academic journey and make informed decisions.
+                An Excel dashboard, automated with VBA macros, that charts a
+                student&#8217;s record: credits completed against credits left, how many
+                of each letter grade they have, and GPA and CGPA by semester alongside
+                credits taken.
               </ProjectSectionText>
               <ProjectSectionText>
                 <Button
@@ -254,7 +247,6 @@ export const github = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-
       </ProjectContainer>
       <Footer />
     </Fragment>

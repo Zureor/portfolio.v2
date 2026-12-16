@@ -112,8 +112,8 @@ export const NotOnlyTV = () => {
                 ))}
               </ul>
               <ProjectSectionText className={styles.prose}>
-                Most IPTV players are built for a mouse and get slow on cheap or ageing
-                TV boxes. NotOnlyTV is designed around the remote first and built to stay
+                Most IPTV players expect a mouse and slow down on cheap or ageing TV
+                boxes. I designed NotOnlyTV around the remote first and built it to stay
                 quick on older Android TV hardware.
               </ProjectSectionText>
             </ProjectTextRow>
@@ -199,8 +199,8 @@ export const NotOnlyTV = () => {
                 platform&#8217;s own video player gives hardware decoding and 4K and HDR
                 support that Rust cannot match without bundling a media engine. Rust UI
                 toolkits barely support moving focus with a TV remote, which is the
-                hardest and most visible part of a TV app. And the slow part was never the
-                interface: it was catalogue size and the network.
+                hardest and most visible part of a TV app. The interface was also fast
+                enough already; catalogue size and the network made the app slow.
               </ProjectSectionText>
               <ProjectSectionText className={styles.prose}>
                 So the logic that every platform needs lives once in a Rust crate,

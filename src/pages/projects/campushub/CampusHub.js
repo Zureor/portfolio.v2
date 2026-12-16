@@ -33,7 +33,7 @@ import styles from './CampusHub.module.css';
 
 const title = 'SEU CampusHub';
 const description =
-  'SEU CampusHub is an event platform for Southeast University: students find and register for campus events, and admins run them from a dashboard. Roles are enforced in Firestore security rules, not just the interface.';
+  'SEU CampusHub is an event platform for Southeast University: students find and register for campus events, and admins run them from a dashboard. Firestore security rules enforce the roles, on top of the interface.';
 const roles = ['Frontend Development', 'Backend Development', 'UI/UX Design'];
 
 export const CampusHub = () => {
@@ -77,14 +77,13 @@ export const CampusHub = () => {
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Technical Stack</ProjectSectionHeading>
               <ProjectSectionText>
-                Built using React with Vite for blazing-fast development and TypeScript
-                for type-safe code. The UI is crafted with Tailwind CSS and Shadcn UI
-                components for a modern, consistent design.
+                I built it with React, Vite and TypeScript, and styled it with Tailwind
+                CSS and Shadcn UI components.
               </ProjectSectionText>
               <ProjectSectionText>
-                Framer Motion powers the smooth animations, while Firebase handles
-                authentication, database, and storage. TanStack Query manages server
-                state, and routing runs on wouter to keep the bundle small.
+                Framer Motion runs the animations. Firebase covers authentication, the
+                database and storage. TanStack Query manages server state, and routing
+                runs on wouter to keep the bundle small.
               </ProjectSectionText>
             </div>
             <div className={styles.sidebarImages}>
@@ -110,13 +109,12 @@ export const CampusHub = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>Student Features</ProjectSectionHeading>
               <ProjectSectionText>
-                Browse upcoming, past, and featured events in a beautiful grid layout.
-                One-click registration for events, personal dashboard to track
-                registrations, and interactive UI with smooth animations.
+                Students browse upcoming, past and featured events in a grid, register
+                with one click, and track their registrations from a personal dashboard.
               </ProjectSectionText>
               <ProjectSectionText>
-                The responsive design looks great on any device, with cursor effects and
-                dynamic elements that make the experience engaging.
+                The layout adapts from phone to desktop, with cursor effects on larger
+                screens.
               </ProjectSectionText>
             </ProjectTextRow>
             <Image
@@ -132,13 +130,11 @@ export const CampusHub = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>Admin Dashboard</ProjectSectionHeading>
               <ProjectSectionText>
-                Comprehensive dashboard for administrators with insights into platform
-                usage and event statistics. Create, edit, and delete events with rich text
-                descriptions and banners.
+                Admins get a dashboard with platform usage and event statistics, and
+                create, edit and delete events with rich text descriptions and banners.
               </ProjectSectionText>
               <ProjectSectionText>
-                Features include category control, user management, and registration
-                tracking to oversee platform operations efficiently.
+                They also manage categories, users and registrations.
               </ProjectSectionText>
             </ProjectTextRow>
             <Image
@@ -154,8 +150,8 @@ export const CampusHub = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>User Dashboard</ProjectSectionHeading>
               <ProjectSectionText>
-                Personal dashboard for students to track their registrations, interested
-                events, and history. Update personal details and preferences easily.
+                Students track their registrations, saved events and history from their
+                own dashboard, and update their details and preferences there.
               </ProjectSectionText>
             </ProjectTextRow>
             <Image
@@ -173,10 +169,9 @@ export const CampusHub = () => {
                 Three roles, enforced in the database
               </ProjectSectionHeading>
               <ProjectSectionText>
-                Every account is a student, an admin or a super user. The checks do not
-                live only in the interface: Firestore security rules read the role from
-                the user&apos;s own record on every write, so hiding a button is never the
-                only thing between a student and the admin tools.
+                Every account is a student, an admin or a super user. Firestore security
+                rules read the role from the user&apos;s own record on every write, so a
+                student who finds a hidden admin button still can&apos;t use it.
               </ProjectSectionText>
               <ProjectSectionText>
                 New accounts can only be created as students, and people can edit their
@@ -195,10 +190,10 @@ export const CampusHub = () => {
                 an event before publishing it.
               </ProjectSectionText>
               <ProjectSectionText>
-                Categories live in the database rather than in code, each with its own
-                name, colour and icon, so admins can add one without a redeploy.
-                Registrations are separate documents tied to a user and an event, which is
-                what lets admins pull the attendee list for any event.
+                Categories live in the database, each with its own name, colour and icon,
+                so admins can add one without a redeploy. Registrations are separate
+                documents tied to a user and an event, so admins can pull the attendee
+                list for any event.
               </ProjectSectionText>
             </ProjectTextRow>
           </ProjectSectionContent>
