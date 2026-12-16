@@ -293,6 +293,7 @@
 .image {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   transform: translate3d(0, 0, 0);
   max-width: 100%;
   width: 100%;
