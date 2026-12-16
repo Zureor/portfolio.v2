@@ -1,19 +1,22 @@
 import { Button } from 'components/Button';
-import { DecoderText } from 'components/DecoderText';
-import { Divider } from 'components/Divider';
 import { Footer } from 'components/Footer';
 import { Heading } from 'components/Heading';
 import { Icon } from 'components/Icon';
-import { Input } from 'components/Input';
 import { Meta } from 'components/Meta';
+import { socialLinks } from 'components/Navbar/navData';
+import { SocialLink } from 'components/SocialLink';
 import { Section } from 'components/Section';
 import { Text } from 'components/Text';
 import { tokens } from 'components/ThemeProvider/theme';
 import { Transition } from 'components/Transition';
+import { VisuallyHidden } from 'components/VisuallyHidden';
 import { useFormInput } from 'hooks';
 import { useRef, useState } from 'react';
-import { cssProps, msToNum, numToMs } from 'utils/style';
+import { classes, cssProps, msToNum, numToMs } from 'utils/style';
 import styles from './Contact.module.css';
+
+const emailAddress = 'ev1shoaib@gmail.com';
+const cvUrl = '/md-shoaib-rana-cv.pdf';
 
 export const Contact = () => {
   const errorRef = useRef();
@@ -22,7 +25,14 @@ export const Contact = () => {
   const [sending, setSending] = useState(false);
   const [complete, setComplete] = useState(false);
   const [statusError, setStatusError] = useState('');
+  const [copied, setCopied] = useState(false);
   const initDelay = tokens.base.durationS;
+  // Field errors show below the sentence instead of being spread onto the DOM.
+  const { error: emailError, ...emailProps } = email;
+  const { error: messageError, ...messageProps } = message;
+  const fieldError = emailError
+    ? `Your email: ${emailError}`
+    : messageError && `Message: ${messageError}`;
 
   const onSubmit = async event => {
     event.preventDefault();
@@ -63,146 +73,135 @@ export const Contact = () => {
     }
   };
 
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard (insecure context or denied): the address stays selectable.
+    }
+  };
+
   return (
     <Section className={styles.contact}>
       <Meta
         title="Contact"
-        description="Send me a message if you’re interested in discussing a project or if you just want to say hi"
+        description="Contact Md. Shoaib Rana about developer and data roles: email, CV, GitHub, LinkedIn or a message."
       />
       <Transition unmount in={!complete} timeout={1600}>
-        {(visible, status) => (
-          <form action="https://formspree.io/f/xeqyplov" className={styles.form} method="post" onSubmit={onSubmit} >
-            <Heading
-              className={styles.title}
-              data-status={status}
-              level={3}
-              as="h1"
-              style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
-            >
-              <DecoderText text="Say hello" start={status !== 'exited'} delay={300} />
-            </Heading>
-            <Divider
-              className={styles.divider}
-              data-status={status}
-              style={getDelay(tokens.base.durationXS, initDelay, 0.4)}
-            />
-            <Input
-              required
-              className={styles.input}
-              data-status={status}
-              style={getDelay(tokens.base.durationXS, initDelay)}
-              autoComplete="email"
-              label="Your Email"
-              type="email"
-              maxLength={512}
-              {...email}
-            />
-            <Input
-              required
-              multiline
-              className={styles.input}
-              data-status={status}
-              style={getDelay(tokens.base.durationS, initDelay)}
-              autoComplete="off"
+        {(visible, status) => {
+          // Each item slides up in turn, 100ms after the one before it.
+          const reveal = (order, className) => ({
+            className: classes(styles.reveal, className),
+            'data-status': status,
+            style: getDelay(tokens.base.durationXS, initDelay, order * 0.5),
+          });
 
-              label="Message"
-              maxLength={4096}
-              {...message}
-            />
-            <Transition in={statusError} timeout={msToNum(tokens.base.durationM)}>
-              {errorStatus => (
-                <div
-                  className={styles.formError}
-                  data-status={errorStatus}
-                  style={cssProps({
-                    height: errorStatus ? errorRef.current?.offsetHeight : 0,
-                  })}
-                >
-                  <div className={styles.formErrorContent} ref={errorRef}>
-                    <div className={styles.formErrorMessage}>
-                      <Icon className={styles.formErrorIcon} icon="error" />
-                      {statusError}
-                    </div>
-                  </div>
+          return (
+            <div className={styles.layout}>
+              <form
+                action="https://formspree.io/f/xeqyplov"
+                className={styles.form}
+                method="post"
+                onSubmit={onSubmit}
+              >
+                <VisuallyHidden as="h1">Contact</VisuallyHidden>
+                <div className={styles.sentence}>
+                  <span {...reveal(0, styles.words)}>Hi Shoaib, I&#8217;m</span>{' '}
+                  <input
+                    required
+                    {...reveal(1, styles.field)}
+                    type="email"
+                    autoComplete="email"
+                    aria-label="Your email"
+                    aria-invalid={!!emailError}
+                    aria-describedby={fieldError ? 'contact-field-error' : undefined}
+                    placeholder="your@email.com"
+                    maxLength={512}
+                    {...emailProps}
+                  />{' '}
+                  <span {...reveal(2, styles.words)}>
+                    and I&#8217;d like to talk about
+                  </span>{' '}
+                  <textarea
+                    required
+                    rows={1}
+                    {...reveal(3, classes(styles.field, styles.message))}
+                    autoComplete="off"
+                    aria-label="Message"
+                    aria-invalid={!!messageError}
+                    aria-describedby={fieldError ? 'contact-field-error' : undefined}
+                    placeholder="a role or a project"
+                    maxLength={4096}
+                    {...messageProps}
+                  />{' '}
+                  <Button
+                    {...reveal(4, styles.button)}
+                    data-sending={sending}
+                    disabled={sending}
+                    loading={sending}
+                    loadingText="Sending..."
+                    icon="send"
+                    type="submit"
+                  >
+                    Send
+                  </Button>
                 </div>
-              )}
-            </Transition>
-            <Button
-              className={styles.button}
-              data-status={status}
-              data-sending={sending}
-              style={getDelay(tokens.base.durationM, initDelay)}
-              disabled={sending}
-              loading={sending}
-              loadingText="Sending..."
-              icon="send"
-              type="submit"
-            >
-              Send message
-            </Button>
-            
-
-
-            <Heading
-              className={styles.subtitle}
-              data-status={status}
-              level={4}
-              as="h3"
-              style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
-            >
-              <DecoderText text="Find me on social media" start={status !== 'exited'} delay={300} />
-            </Heading>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://www.facebook.com/evanahmedshoaib/"
-              icon="facebook"
-            >
-              Facebook
-            </Button>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://www.twitter.com/evanahmedshoaib"
-              icon="twitter"
-            >
-              Twitter
-            </Button>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://www.linkedin.com/in/md-shoaib-rana-28928b215/"
-              icon="linkedin"
-            >
-              Linkedin
-            </Button>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://www.instagram.com/absolutely_not_shoaib"
-              icon="instagram"
-            >
-              Instagram
-            </Button>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://www.pinterest.com/evanahmedshoaib/"
-              icon="pinterest"
-            >
-              Pinterest
-            </Button>
-            <Button
-              secondary
-              data-visible={visible}
-              href="https://github.com/Zureor"
-              icon="github"
-            >
-              Github
-            </Button>
-          </form>
-          
-        )}
+                {fieldError && (
+                  <p className={styles.fieldError} id="contact-field-error" role="alert">
+                    {fieldError}
+                  </p>
+                )}
+                <Transition in={statusError} timeout={msToNum(tokens.base.durationM)}>
+                  {errorStatus => (
+                    <div
+                      className={styles.formError}
+                      data-status={errorStatus}
+                      style={cssProps({
+                        height: errorStatus ? errorRef.current?.offsetHeight : 0,
+                      })}
+                    >
+                      <div className={styles.formErrorContent} ref={errorRef}>
+                        <div className={styles.formErrorMessage}>
+                          <Icon className={styles.formErrorIcon} icon="error" />
+                          {statusError}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </Transition>
+                <Text {...reveal(5, styles.lead)} as="p">
+                  Open to developer and data roles, and freelance projects. Based in
+                  Dhaka, Bangladesh.
+                </Text>
+              </form>
+              <div {...reveal(6, styles.rail)}>
+                <a className={styles.emailLink} href={`mailto:${emailAddress}`}>
+                  {emailAddress}
+                </a>
+                <Button
+                  secondary
+                  icon={copied ? 'check' : 'copy'}
+                  onClick={onCopy}
+                  aria-label="Copy email address"
+                >
+                  {copied ? 'Copied' : 'Copy'}
+                </Button>
+                <Button secondary icon="arrowDown" href={cvUrl} download>
+                  Download CV
+                </Button>
+                <ul className={styles.socials}>
+                  {socialLinks.map(link => (
+                    <li key={link.label}>
+                      <SocialLink {...link} className={styles.social} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          );
+        }}
       </Transition>
       <Transition unmount in={complete}>
         {(visible, status) => (

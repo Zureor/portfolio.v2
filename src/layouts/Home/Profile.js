@@ -35,33 +35,28 @@ const ProfileText = ({ visible, titleId }) => (
       <DecoderText text="Greetings" start={visible} delay={500} />
     </Heading>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I'm Shoaib, a Computer Science graduate who designs and builds internal systems.
-      Most of my professional work involves taking manual, repetitive processes and
-      rebuilding them into systems that run on their own, from live dashboards on
-      PostgreSQL to full web apps on AWS. I like the kind of work where you find a process
-      someone's been doing by hand for years and figure out how to make it disappear into
-      the background.
+      I'm Shoaib, a Computer Science graduate who designs and builds internal systems. At
+      work I take the tasks people repeat by hand and rebuild them to run on their own:
+      live dashboards on PostgreSQL, full web apps on AWS. My favourite job is finding a
+      process someone has done by hand for years and making it disappear.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      Outside of that, I spend a lot of time on generative AI, particularly running models
-      locally instead of leaning on cloud APIs. That's led me down a path of building
-      small automation setups around local models, giving them memory, tool access, and
-      ways to control them remotely, mostly for my own coding and productivity workflows.
-      It's less about following AI trends and more about seeing what's actually possible
-      when you own the whole stack yourself.
+      Outside work I run generative AI models on my own machines instead of cloud APIs,
+      and build small automation setups around them with memory, tool access and remote
+      control. I use them for my own coding. I want to know what these models can do when
+      I own the whole stack.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I'm also drawn to research, particularly where AI meets real-world problems that
-      carry actual stakes, not just benchmark scores. That's an ongoing thread for me, one
-      I expect to keep pulling on for a while.
+      I'm drawn to research too, on AI applied to problems with real consequences, where a
+      benchmark score tells you little.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
       Away from a screen, it's badminton, chess, and enough anime to embarrass myself if
       you ask.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      More on the <Link href="/about_me">about page</Link>, or check what's actually
-      running my setup on the <Link href="/stack">stack page</Link>.
+      More on the <Link href="/about_me">about page</Link>, and my setup is on the{' '}
+      <Link href="/stack">stack page</Link>.
     </Text>
   </Fragment>
 );

@@ -34,7 +34,7 @@ import styles from './CartonConnect.module.css';
 
 const title = 'Carton Connect';
 const description =
-  "Carton Connect is the carton ordering and supply portal for Primark's export carton programme, run by PAC-D. I built it solo, and it was load-tested against ten million order lines.";
+  "Carton Connect is the carton ordering and supply portal for Primark's export carton programme, run by PAC-D. I built it solo and load-tested it against ten million order lines.";
 const roles = ['Product Design', 'Full-stack Development', 'Cloud Infrastructure'];
 const siteUrl = 'https://cartonconnect.pac-d.com/';
 
@@ -51,7 +51,7 @@ const orderFlow = [
   },
   {
     step: 'Delivered',
-    copy: 'Each delivery is ticked off with a photo of its delivery challan. Status after acceptance is worked out from the deliveries, so it never drifts.',
+    copy: 'Each delivery is ticked off with a photo of its delivery challan. The portal works out status after acceptance from the deliveries, so it never drifts.',
   },
   {
     step: 'Completed',
@@ -157,9 +157,9 @@ export const CartonConnect = () => {
               <ProjectSectionText>
                 Export cartons for Primark move between three kinds of company: the
                 factories that pack garments, the garment suppliers who own the orders,
-                and the packaging suppliers who make the cartons. Those orders were
-                tracked by hand, through email chains and spreadsheets, so nobody saw the
-                same status at the same time and every price was worked out separately.
+                and the packaging suppliers who make the cartons. Teams tracked those
+                orders by hand in email chains and spreadsheets, so nobody saw the same
+                status at the same time, and someone worked out each price separately.
               </ProjectSectionText>
               <ProjectSectionText>
                 Carton Connect replaces all of that with one shared record per order.
@@ -198,8 +198,8 @@ export const CartonConnect = () => {
               <ProjectSectionText>
                 Each user belongs to one company and sees only that company's orders.
                 Factories never see other factories and suppliers never see other
-                suppliers. The rule is enforced twice, in the application and in the
-                database itself, and tested for every role.
+                suppliers. I enforce the rule twice, in the application and in the
+                database, and test it for every role.
               </ProjectSectionText>
               <dl className={styles.roles}>
                 {portalRoles.map(({ role, copy }) => (
@@ -252,8 +252,8 @@ export const CartonConnect = () => {
               <ProjectSectionHeading>Built to scale</ProjectSectionHeading>
               <ProjectSectionText>
                 The portal is sized for hundreds of daily users and millions of order
-                lines a year. Before launch it was load-tested against ten million order
-                lines, and the slow paths it found were fixed and re-measured. Factories
+                lines a year. Before launch I load-tested it against ten million order
+                lines, then fixed and re-measured the slow paths the test found. Factories
                 use it from their phones to upload evidence on the spot.
               </ProjectSectionText>
               <div className={styles.stats}>

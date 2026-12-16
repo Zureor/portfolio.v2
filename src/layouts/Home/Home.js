@@ -1,15 +1,12 @@
+import notonlytvTexture from 'assets/notonlytv/home.webp';
+import notonlytvTextureSmall from 'assets/notonlytv/home-sm.webp';
+import notonlytvTexturePlaceholder from 'assets/notonlytv/home-placeholder.jpg';
 import liminalTextureLarge from 'assets/liminal/liminal-2048.webp';
 import liminalTexturePlaceholder from 'assets/liminal/liminal-placeholder.jpg';
 import liminalTexture from 'assets/liminal/liminal-1280.webp';
-import sliceTextureLarge from 'assets/slice-app-2048.webp';
-import sliceTexturePlaceholder from 'assets/slice-app-placeholder.jpg';
-import sliceTexture from 'assets/slice-app-1280.webp';
 import cartonConnectTexture from 'assets/carton-connect/signin-desktop.webp';
 import cartonConnectTextureSmall from 'assets/carton-connect/signin-desktop-sm.webp';
 import cartonConnectTexturePlaceholder from 'assets/carton-connect/signin-desktop-placeholder.jpg';
-import campushubTexture from 'assets/campushub/homepage-dark-1280.webp';
-import campushubTextureLarge from 'assets/campushub/homepage-dark-2048.webp';
-import campushubTexturePlaceholder from 'assets/campushub/homepage-dark-placeholder.jpg';
 import githubPlaceholder from 'assets/github-placeholder.jpg';
 import github from 'assets/github.webp';
 import { useGSAP } from '@gsap/react';
@@ -41,19 +38,10 @@ export const Home = () => {
   const projectTwo = useRef();
   const projectThree = useRef();
   const projectFour = useRef();
-  const projectFive = useRef();
   const details = useRef();
 
   useEffect(() => {
-    const sections = [
-      intro,
-      projectOne,
-      projectTwo,
-      projectThree,
-      projectFour,
-      projectFive,
-      details,
-    ];
+    const sections = [intro, projectOne, projectTwo, projectThree, projectFour, details];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -197,21 +185,20 @@ export const Home = () => {
           />
           <ProjectSummary
             id="project-2"
-            alternate
             sectionRef={projectTwo}
             visible={visibleSections.includes(projectTwo.current)}
             index={2}
-            title="SEU CampusHub"
-            description="A modern, dynamic event management platform tailored for Southeast University students and administrators. Discover, Register, and Manage Campus Events."
+            title="NotOnlyTV"
+            description="An IPTV player for Android TV, macOS and Windows, with a shared Rust core, TV sign-in by short code and encrypted account storage. Only a player: viewers bring their own subscription."
             buttonText="View project"
-            buttonLink="/projects/campushub"
+            buttonLink="/projects/notonlytv"
             model={{
               type: 'laptop',
-              alt: 'SEU CampusHub Homepage',
+              alt: 'NotOnlyTV live TV screen with example channels',
               textures: [
                 {
-                  srcSet: [campushubTexture, campushubTextureLarge],
-                  placeholder: campushubTexturePlaceholder,
+                  srcSet: [notonlytvTextureSmall, notonlytvTexture],
+                  placeholder: notonlytvTexturePlaceholder,
                 },
               ],
             }}
@@ -221,27 +208,6 @@ export const Home = () => {
             sectionRef={projectThree}
             visible={visibleSections.includes(projectThree.current)}
             index={3}
-            title="Zahoor"
-            description="Zahoor is a Bangladeshi e-commerce destination, curating a diverse selection of products for discerning customers nationwide."
-            buttonText="View project"
-            buttonLink="/projects/zahoor"
-            model={{
-              type: 'laptop',
-              alt: 'Annotating a Homepage of Zahoor website',
-              textures: [
-                {
-                  srcSet: [sliceTexture, sliceTextureLarge],
-                  placeholder: sliceTexturePlaceholder,
-                },
-              ],
-            }}
-          />
-          <ProjectSummary
-            id="project-4"
-            alternate
-            sectionRef={projectFour}
-            visible={visibleSections.includes(projectFour.current)}
-            index={4}
             title="liminal"
             description="A Python library that calibrates LLM judges against human labels using Item Response Theory, treating each judge as a measured instrument rather than an oracle."
             buttonText="View project"
@@ -258,10 +224,10 @@ export const Home = () => {
             }}
           />
           <ProjectSummary
-            id="project-5"
-            sectionRef={projectFive}
-            visible={visibleSections.includes(projectFive.current)}
-            index={5}
+            id="project-4"
+            sectionRef={projectFour}
+            visible={visibleSections.includes(projectFour.current)}
+            index={4}
             title="Other Projects"
             description=""
             buttonText="View project"

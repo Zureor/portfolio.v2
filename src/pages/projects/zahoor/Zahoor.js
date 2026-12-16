@@ -29,7 +29,7 @@ import styles from './Zahoor.module.css';
 
 const title = 'Zahoor';
 const description =
-  'I designed and developed the online store for Zahoor, a Bangladeshi fashion boutique: a WordPress and WooCommerce site built around shopping on a phone, plus the design for a product-management app.';
+  'I designed and built the online store for Zahoor, a Bangladeshi fashion boutique: a WordPress and WooCommerce site made for shopping on a phone, plus the design for a product-management app. The store ran through 2024; the business has since closed, and this case study is an archive of the work.';
 const roles = ['User Research', 'Interface Design', 'Backend Development'];
 
 export const Zahoor = () => {
@@ -37,7 +37,7 @@ export const Zahoor = () => {
     <Fragment>
       <Meta
         title="Zahoor: Fashion E-commerce Website"
-        description="Case study: a mobile-first WordPress and WooCommerce store for Zahoor, a Bangladeshi fashion boutique, plus a product-management app design."
+        description="Archived case study: the mobile-first WordPress and WooCommerce store I built for Zahoor, a Bangladeshi fashion boutique that has since closed, plus a product-management app design."
         schema={{
           '@type': 'CreativeWork',
           name: title,
@@ -68,12 +68,11 @@ export const Zahoor = () => {
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Technical Specifications</ProjectSectionHeading>
               <ProjectSectionText>
-                Built using WordPress, a user-friendly content management system, for easy
-                updates and content management.
+                I built the store on WordPress so the shop team could update products and
+                pages themselves.
               </ProjectSectionText>
               <ProjectSectionText>
-                WooCommerce, a powerful e-commerce plugin for WordPress, provides a robust
-                online store functionality.
+                WooCommerce handled the catalogue, cart and checkout.
               </ProjectSectionText>
             </div>
             <div className={styles.sidebarImages}>
@@ -99,12 +98,11 @@ export const Zahoor = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>Improving the experience</ProjectSectionHeading>
               <ProjectSectionText>
-                Designed a mobile application so the shop team could upload, organise and
-                manage products without opening the WordPress dashboard.
+                I designed a mobile app so the shop team could upload, organise and manage
+                products without opening the WordPress dashboard.
               </ProjectSectionText>
               <ProjectSectionText>
-                Features include product import, cost and profit tracking, and coupon
-                management.
+                It covered product import, cost and profit tracking, and coupons.
               </ProjectSectionText>
             </ProjectTextRow>
             <Image
@@ -120,16 +118,15 @@ export const Zahoor = () => {
             <ProjectTextRow>
               <ProjectSectionHeading>Built for shopping on a phone</ProjectSectionHeading>
               <ProjectSectionText>
-                On mobile the store keeps its main actions in a fixed bottom bar: Home,
+                On mobile the store kept its main actions in a fixed bottom bar: Home,
                 Wishlist, Search, Cart and Contact, with a chat button within reach of the
-                thumb. Nothing important sits behind the menu.
+                thumb. Nothing important sat behind the menu.
               </ProjectSectionText>
               <ProjectSectionText>
-                Categories branch into the cuts customers actually shop by. Women&apos;s
-                wear, for example, opens on kurta, co-ord set, salwar kameez and
-                partywear. Seasonal campaigns such as the Eid Fest 2024 sale run as
-                full-width banners at the top of the homepage, above the featured
-                products.
+                Categories branched into the cuts customers shopped by. Women&apos;s wear,
+                for example, opened on kurta, co-ord set, salwar kameez and partywear.
+                Seasonal campaigns such as the Eid Fest 2024 sale ran as full-width
+                banners at the top of the homepage, above the featured products.
               </ProjectSectionText>
             </ProjectTextRow>
           </ProjectSectionContent>

@@ -1,4 +1,4 @@
-import { Icon } from 'components/Icon';
+import { SocialLink } from 'components/SocialLink';
 import { Monogram } from 'components/Monogram';
 import { useTheme } from 'components/ThemeProvider';
 import { tokens } from 'components/ThemeProvider/theme';
@@ -203,18 +203,13 @@ export const Navbar = () => {
 
 const NavbarIcons = ({ desktop }) => (
   <div className={styles.navIcons}>
-    {socialLinks.map(({ label, url, icon }) => (
-      <a
-        key={label}
+    {socialLinks.map(link => (
+      <SocialLink
+        key={link.label}
+        {...link}
         data-navbar-item={desktop || undefined}
         className={styles.navIconLink}
-        aria-label={label}
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon className={styles.navIcon} icon={icon} />
-      </a>
+      />
     ))}
   </div>
 );

@@ -31,7 +31,7 @@ const person = {
   sameAs: [
     'https://github.com/Zureor',
     'https://www.linkedin.com/in/md-shoaib-rana-28928b215/',
-    'https://www.twitter.com/evanahmedshoaib',
+    'https://x.com/evanahmedshoaib',
     'https://www.facebook.com/evanahmedshoaib/',
     'https://www.instagram.com/absolutely_not_shoaib',
   ],

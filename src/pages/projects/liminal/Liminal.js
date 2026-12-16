@@ -58,9 +58,9 @@ export const Liminal = () => {
               <ProjectSectionHeading>The measurement problem</ProjectSectionHeading>
               <ProjectSectionText className={styles.prose}>
                 LLM-as-judge is how most teams evaluate chatbots, summarizers and RAG
-                pipelines. The trouble is that a judge is a biased instrument: it rewards
-                verbosity, drifts from human taste, and disagrees with other judges. Most
-                eval tooling reads its scores as ground truth anyway.
+                pipelines. But a judge is a biased instrument: it rewards verbosity,
+                drifts from human taste, and disagrees with other judges. Most eval
+                tooling reads its scores as ground truth anyway.
               </ProjectSectionText>
               <div className={styles.stat}>
                 <p className={styles.statFigure}>&#954; &#8776; 0.3</p>
@@ -71,7 +71,7 @@ export const Liminal = () => {
               </div>
               <ProjectSectionText className={styles.prose}>
                 liminal fits a statistical model of the judges instead, so the output
-                separates who is harsh, who is noisy, and what quality actually looks like
+                separates who is harsh, who is noisy, and what quality looks like
                 underneath.
               </ProjectSectionText>
             </ProjectTextRow>
@@ -96,10 +96,7 @@ export const Liminal = () => {
                   <dt>
                     &#952;<sub>i</sub>
                   </dt>
-                  <dd>
-                    Latent true quality of item i, the thing you actually wanted to
-                    measure.
-                  </dd>
+                  <dd>Latent true quality of item i, the thing you wanted to measure.</dd>
                 </div>
                 <div className={styles.ledgerRow}>
                   <dt>
@@ -141,7 +138,7 @@ export const Liminal = () => {
                 </div>
               </dl>
               <ProjectSectionText className={styles.prose}>
-                Separating &#947; from &#952; is what pulls &#8220;long&#8221; apart from
+                Separating &#947; from &#952; pulls &#8220;long&#8221; apart from
                 &#8220;good&#8221;, which is the best-documented failure mode these judges
                 have.
               </ProjectSectionText>
@@ -202,16 +199,16 @@ export const Liminal = () => {
             <ProjectTextRow width="l" stretch>
               <ProjectSectionHeading>How it is estimated</ProjectSectionHeading>
               <ProjectSectionText className={styles.prose}>
-                Item quality is integrated out by marginal maximum likelihood over a
-                20-node Gauss&#8211;Hermite quadrature, and the judge parameters are
-                optimized with L-BFGS-B. Gradients come from JAX autodiff. The IRT core is
-                written from scratch rather than pulled from an existing package.
+                liminal integrates item quality out by marginal maximum likelihood over a
+                20-node Gauss&#8211;Hermite quadrature and optimizes the judge parameters
+                with L-BFGS-B. Gradients come from JAX autodiff. I wrote the IRT core from
+                scratch instead of pulling it from an existing package.
               </ProjectSectionText>
               <ProjectSectionText className={styles.prose}>
-                Four identifiability constraints make the parameters mean something rather
-                than merely fit: severities sum to zero, log-discriminations sum to zero,
-                thresholds are centred per judge so severity is not double-counted, and
-                thresholds are built from positive increments so they stay ordered.
+                Four identifiability constraints give the parameters a meaning beyond the
+                fit: severities sum to zero, log-discriminations sum to zero, thresholds
+                are centred per judge so severity is not double-counted, and thresholds
+                are built from positive increments so they stay ordered.
               </ProjectSectionText>
               <ProjectSectionText className={styles.prose}>
                 Item quality then comes back as a posterior mean by the same quadrature,
@@ -228,8 +225,8 @@ export const Liminal = () => {
                 Every LLM response is content-addressed on a SHA-256 of the provider,
                 model, prompt, temperature and token limit, then written to a sharded
                 cache. A study reproduces exactly even after the underlying models have
-                moved on, and re-running one costs nothing. Every source of randomness is
-                seeded explicitly.
+                moved on, and re-running one costs nothing. liminal seeds every source of
+                randomness.
               </ProjectSectionText>
               <ProjectSectionText className={styles.prose}>
                 One OpenAI-compatible client covers Groq, Cerebras, Gemini and OpenRouter,
@@ -274,11 +271,11 @@ export const Liminal = () => {
                 </div>
               </dl>
               <ProjectSectionText className={styles.prose}>
-                Recovery accuracy tracks the information ceiling rather than beating it,
-                and adding judges strictly improves it. Those figures come from
-                simulation, where the true parameters are known. SummEval is the benchmark
-                the flagship run will use: 100 CNN/DailyMail articles across 16
-                summarization systems, three expert annotators each.
+                Recovery accuracy tracks the information ceiling, and each added judge
+                improves it. Those figures come from simulation, where the true parameters
+                are known. SummEval is the benchmark the flagship run will use: 100
+                CNN/DailyMail articles across 16 summarization systems, three expert
+                annotators each.
               </ProjectSectionText>
             </ProjectTextRow>
           </ProjectSectionContent>
@@ -345,7 +342,7 @@ export const Liminal = () => {
               <ProjectSectionHeading>Read the code</ProjectSectionHeading>
               <ProjectSectionText className={styles.prose}>
                 Apache-2.0, built on free-tier models and a public benchmark so anyone can
-                reproduce the result rather than take it on trust.
+                reproduce the result.
               </ProjectSectionText>
               <ProjectSectionText>
                 <Button secondary iconHoverShift icon="chevronRight" href={repoUrl}>
