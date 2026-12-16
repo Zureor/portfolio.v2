@@ -47,4 +47,6 @@ test('every hidden skill exists', () => {
 });
 
 test('every section non-empty', () =>
-  [experience, skillGroups, education, certifications].forEach(a => assert.ok(a.length > 0)));
+  [experience, skillGroups, education, certifications].forEach(a =>
+    assert.ok(a.length > 0)
+  ));

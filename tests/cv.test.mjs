@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import * as career from '../src/data/career.js';
@@ -78,3 +79,30 @@ test(
     assert.match(bytes, /\/FontFile/);
   }
 );
+
+// Text in file order, as ATS parsers and simple extractors read it. Needs Python with pypdf;
+// skipped where that isn't installed (e.g. Netlify).
+const streamText = (() => {
+  const py = spawnSync(
+    'python',
+    [
+      '-I',
+      '-c',
+      'import sys, pypdf; print("\\n".join(p.extract_text() for p in pypdf.PdfReader(sys.argv[1]).pages))',
+      pdf,
+    ],
+    { encoding: 'utf-8' }
+  );
+  return py.status === 0 ? py.stdout : null;
+})();
+
+test('PDF text keeps each job\'s bullets under that job', { skip: !streamText && 'pypdf not available' }, () => {
+  const at = s => {
+    const i = streamText.indexOf(s);
+    assert.ok(i >= 0, `missing: ${s}`);
+    return i;
+  };
+  assert.ok(at('Packaging Infrastructure System Developer') < at("Develops the team's new internal systems"));
+  assert.ok(at("Develops the team's new internal systems") < at('Packaging Coordinator'));
+  assert.ok(at('Quality-controlled packaging') < at('Course Coordinator'));
+});

@@ -157,17 +157,18 @@ ul {
   list-style: none;
 }
 
-/* The dash is decoration; ATS parsers skip it either way. */
+/* The dash hangs in the indent as inline content. Not positioned: Chrome writes
+   positioned boxes after the page text, which scatters bullets away from their job. */
 li {
-  position: relative;
   padding-left: 4.5mm;
   margin-bottom: 0.5mm;
 }
 
 li::before {
   content: '—';
-  position: absolute;
-  left: 0;
+  display: inline-block;
+  width: 4.5mm;
+  margin-left: -4.5mm;
   color: var(--accent);
 }
 

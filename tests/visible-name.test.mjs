@@ -31,7 +31,12 @@ test('no visible "Md" before the name', () => {
   const hits = files.flatMap(file =>
     readFileSync(file, 'utf-8')
       .split('\n')
-      .map((line, i, lines) => ({ file, n: i + 1, line, inAlt: inAlternateName(lines, i) }))
+      .map((line, i, lines) => ({
+        file,
+        n: i + 1,
+        line,
+        inAlt: inAlternateName(lines, i),
+      }))
       .filter(({ line, inAlt }) => !inAlt && /\bMd\.?\s+Shoaib/i.test(line))
       .filter(({ line }) => !allowed.some(re => re.test(line)))
       .map(({ file, n }) => `${file}:${n}`)
