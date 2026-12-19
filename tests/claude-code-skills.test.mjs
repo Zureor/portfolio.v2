@@ -46,9 +46,8 @@ const banned = [
 
 test('post tables render inside a scroll box', () => {
   const md = readFileSync('src/layouts/Post/PostMarkdown.js', 'utf-8');
-  assert.match(md, /\btable:/);
-  assert.match(md, /\bth:/);
-  assert.match(md, /\btd:/);
+  // MDX 2 maps components only for markdown syntax, so posts write <Table> as JSX.
+  assert.match(md, /^\s+Table,\r?$/m);
   assert.match(md, /styles\.tableWrap/);
 });
 
@@ -62,7 +61,7 @@ test('skills article: metadata, links, structure, voice', () => {
   const src = readFileSync(postPath, 'utf-8');
   const [, front, body] = src.split(/^---$/m);
 
-  assert.match(front, /^title: The 6 Claude Code Skills I Use Most$/m);
+  assert.match(front, /^title: The 6 Best Claude Code Skills I Use$/m);
   const abstract = front.match(/^abstract: (.+)$/m)[1];
   assert.ok(abstract.length <= 160, `abstract is ${abstract.length} chars`);
   assert.match(abstract, /Claude Code skills/);
@@ -70,7 +69,7 @@ test('skills article: metadata, links, structure, voice', () => {
   assert.match(front, /^banner: \/static\/claude-code-skills\.jpg$/m);
 
   for (const url of repos) assert.ok(body.toLowerCase().includes(url), `missing ${url}`);
-  assert.match(body, /<table/);
+  assert.match(body, /<Table>/);
   assert.match(body, /^## .*(FAQ|questions)/im);
 
   assert.ok(!body.includes('—'), 'em dash found');

@@ -175,20 +175,24 @@
   line-height: 1.5;
 }
 
-.th,
-.td {
+.table :is(th, td) {
   padding: var(--spaceS) var(--spaceM);
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid rgb(var(--rgbText) / 0.15);
 }
 
-.th {
+.table th {
   color: var(--colorTextTitle);
   font-weight: var(--fontWeightMedium);
   white-space: nowrap;
 }
 
-.td {
+.table td {
   color: var(--colorTextBody);
+}
+
+/* Short values like Apache-2.0 stay on one line. */
+.table td:last-child {
+  white-space: nowrap;
 }
