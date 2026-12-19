@@ -122,6 +122,17 @@ const PostImage = ({ src, alt, width, height, style, ...rest }) => {
   );
 };
 
+// Wide tables scroll inside their own box instead of pushing the page sideways.
+const PostTable = props => (
+  <div className={styles.tableWrap}>
+    <table className={styles.table} {...props} />
+  </div>
+);
+
+const PostTh = props => <th className={styles.th} {...props} />;
+
+const PostTd = props => <td className={styles.td} {...props} />;
+
 const Embed = ({ src }) => {
   return (
     <div className={styles.embed}>
@@ -146,5 +157,8 @@ export const postMarkdown = {
   hr: PostHr,
   img: PostImage,
   strong: PostStrong,
+  table: PostTable,
+  th: PostTh,
+  td: PostTd,
   Embed,
 };
