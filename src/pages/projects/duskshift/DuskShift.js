@@ -15,13 +15,14 @@ import {
   ProjectContainer,
   ProjectHeader,
   ProjectSection,
+  ProjectSectionColumns,
   ProjectSectionContent,
   ProjectSectionHeading,
   ProjectSectionText,
   ProjectTextRow,
 } from 'layouts/Project';
 import { Fragment } from 'react';
-import { classes } from 'utils/style';
+import { classes, media } from 'utils/style';
 import styles from './DuskShift.module.css';
 
 const title = 'DuskShift';
@@ -38,8 +39,8 @@ const Sub = ({ children }) => (
   </ProjectSectionHeading>
 );
 
-const Pair = ({ images, className, wide }) => (
-  <div className={classes(styles.pair, wide && styles.widePair)}>
+const Pair = ({ images, className }) => (
+  <div className={styles.pair}>
     {images.map(({ src, placeholder, alt, width }) => (
       <Image
         key={alt}
@@ -249,32 +250,6 @@ export const DuskShift = () => {
                 has a skin snippet that follows the theme by itself.
               </ProjectSectionText>
 
-              <Sub>A native look</Sub>
-              <ProjectSectionText>
-                The tray menu is drawn by DuskShift itself rather than using the default
-                Windows menu, so it matches Windows 11: rounded corners, Fluent icons,
-                proper light and dark versions. The settings panel opens next to the tray
-                like the Windows 11 quick-settings panels, and closes when you click away.
-              </ProjectSectionText>
-              <Pair
-                className={styles.panelShot}
-                wide
-                images={[
-                  {
-                    src: panelLight,
-                    placeholder: panelLightPlaceholder,
-                    width: 544,
-                    alt: 'DuskShift settings panel in light mode, styled like a Windows 11 quick-settings panel.',
-                  },
-                  {
-                    src: panelDark,
-                    placeholder: panelDarkPlaceholder,
-                    width: 544,
-                    alt: 'The same DuskShift settings panel in dark mode.',
-                  },
-                ]}
-              />
-
               <Sub>Keeping your settings safe</Sub>
               <ProjectSectionText>
                 Settings live in one plain-text file,{' '}
@@ -302,35 +277,33 @@ export const DuskShift = () => {
           </ProjectSectionContent>
         </ProjectSection>
         <ProjectSection light>
-          <ProjectSectionContent>
-            <ProjectTextRow>
-              <ProjectSectionHeading>
-                What it deliberately doesn&#8217;t do
-              </ProjectSectionHeading>
+          <ProjectSectionColumns centered className={styles.columns}>
+            <div className={styles.columnText}>
+              <ProjectSectionHeading>A native look</ProjectSectionHeading>
               <ProjectSectionText>
-                Keeping the app small meant saying no to some things:
+                The tray menu is drawn by DuskShift itself rather than using the default
+                Windows menu, so it matches Windows 11: rounded corners, Fluent icons,
+                proper light and dark versions. The settings panel opens next to the tray
+                like the Windows 11 quick-settings panels, and closes when you click away.
               </ProjectSectionText>
-              <List className={styles.list}>
-                <ListItem>
-                  <strong>A transparent taskbar.</strong> On Windows 11 the only way is to
-                  load code inside Explorer, as TranslucentTB and Windhawk do. That breaks
-                  with Windows updates and can crash Explorer, so it doesn&#8217;t belong
-                  in a tool meant to be invisible.
-                </ListItem>
-                <ListItem>
-                  <strong>Animating other apps&#8217; windows.</strong> Skins can animate
-                  themselves; DuskShift just tells Rainmeter which layout to load.
-                </ListItem>
-                <ListItem>
-                  <strong>
-                    Accent colours, per-monitor wallpapers, slideshows, auto-update,
-                    telemetry.
-                  </strong>{' '}
-                  All possible, none needed for the core job.
-                </ListItem>
-              </List>
-            </ProjectTextRow>
-          </ProjectSectionContent>
+            </div>
+            <div className={styles.sidebarImages}>
+              <Image
+                className={styles.sidebarImage}
+                srcSet={[panelLight, panelLight]}
+                placeholder={panelLightPlaceholder}
+                alt="DuskShift settings panel in light mode, styled like a Windows 11 quick-settings panel."
+                sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
+              />
+              <Image
+                className={styles.sidebarImage}
+                srcSet={[panelDark, panelDark]}
+                placeholder={panelDarkPlaceholder}
+                alt="The same DuskShift settings panel in dark mode."
+                sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
+              />
+            </div>
+          </ProjectSectionColumns>
         </ProjectSection>
         <ProjectSection>
           <ProjectSectionContent>

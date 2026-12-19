@@ -124,8 +124,8 @@
   mask-image: linear-gradient(to bottom, rgb(0 0 0) 55%, transparent 100%);
 }
 
-/* The source screenshot is 544 px wide; don't blow it up. */
+/* The app icon is 256 px; show it at 200 px, centred. */
 .duskshiftImage {
-  max-width: 544px;
+  width: 200px;
   justify-self: center;
 }
