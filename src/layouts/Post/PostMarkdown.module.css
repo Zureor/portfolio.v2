@@ -24,8 +24,7 @@
   opacity: 0;
   transition: opacity var(--durationS) ease;
 
-  .heading:hover &,
-  &:focus {
+  .heading:hover &, &:focus {
     opacity: 1;
   }
 
@@ -78,8 +77,7 @@
   --angle: 180deg;
   --mask: #0000 var(--angle), #000 0;
 
-  mask:
-    conic-gradient(white 0 25%, #0000 0 50%, white 0 75%, white 0 75%),
+  mask: conic-gradient(white 0 25%, #0000 0 50%, white 0 75%, white 0 75%),
     conic-gradient(
         from calc(var(--angle) / -2 + 135deg) at bottom var(--size) right var(--size),
         var(--mask)
@@ -146,8 +144,7 @@
   grid-column: 2 / span 3;
   margin: var(--space3XL) 0;
 
-  .pre + &,
-  & + & {
+  .pre + &, & + & {
     margin-top: 0;
   }
 
@@ -161,38 +158,4 @@
     grid-column: 1;
     margin: var(--space2XL) 0;
   }
-}
-
-.tableWrap {
-  margin: var(--space2XL) 0;
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fontSizeBodyS);
-  line-height: 1.5;
-}
-
-.table :is(th, td) {
-  padding: var(--spaceS) var(--spaceM);
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid rgb(var(--rgbText) / 0.15);
-}
-
-.table th {
-  color: var(--colorTextTitle);
-  font-weight: var(--fontWeightMedium);
-  white-space: nowrap;
-}
-
-.table td {
-  color: var(--colorTextBody);
-}
-
-/* Short values like Apache-2.0 stay on one line. */
-.table td:last-child {
-  white-space: nowrap;
 }

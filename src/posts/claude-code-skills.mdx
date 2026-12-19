@@ -1,154 +1,82 @@
 ---
-title: The 6 Best Claude Code Skills I Use
-abstract: 'The best Claude Code skills I use on every project: Superpowers, Ponytail and Caveman for workflow; Impeccable, Unslop and GSAP for design.'
+title: My Favourite Claude Code Skills Right Now
+abstract: 'The best Claude Code skills on my machine in 2026: Superpowers, Ponytail and Caveman for how I work, and Impeccable, Unslop and GSAP for how things look.'
 date: '2026-12-20'
 banner: /static/claude-code-skills.jpg
 ---
 
-I write most of my code with Claude Code now. Out of the box it starts typing before it knows what I want, and it adds a dependency where three lines would do. Its pages also come out in the same cream-and-purple style I see on half the launch posts in my feed.
+A lot of the code on this site went through Claude Code this year. That includes the page you're reading. I went through a lot of skills along the way, installing anything that looked promising and deleting most of it a week later. Six survived, and I want to write down why before my setup changes again.
 
-Claude Code skills fix those habits. A [skill](https://code.claude.com/docs/en/skills) is a folder with a `SKILL.md` file of instructions that the agent loads when a task matches its description. You install one, and the agent picks it up when the work calls for it. Most of the good ones also run in Codex, Cursor, Gemini CLI and other agents.
+Three of them change how I work. The other three change how my stuff looks.
 
-I have tried a lot of them and kept six. Superpowers, Ponytail and Caveman shape how I work. Impeccable, Unslop and the GSAP skills shape how my interfaces look. You can check my claims against this portfolio, since its repo holds the specs, plans and design context these skills produced.
+## Superpowers made me slow down
 
-## How I decide a skill earns its place
+I used to open a session, type "add a page for X" and watch the agent build something close to what I meant. Close is expensive. You end up describing the page three more times while it rebuilds.
 
-I keep a skill if my pull requests change after I install it. I check the diff for less code and for a design I would show a client. If I uninstall a skill and my pull requests look the same a week later, it goes.
+[Superpowers](https://github.com/obra/superpowers) by Jesse Vincent stops that. Before it writes a line, it asks what I want and why, one question at a time. Then it writes a short design, I approve it, it turns that into a plan with the tests first, builds it, and hands the whole branch to a fresh reviewer at the end.
 
-## Workflow skills for Claude Code
+The questions annoyed me at first. They stopped annoying me once I noticed how few pages I was rebuilding.
 
-### Superpowers skill: think before the agent types
+DuskShift is the best example I have. It's a little Rust tray app I wrote because I wanted Windows 11 to switch between light and dark mode on its own. When I wanted it on my portfolio, Superpowers asked who the page was for, gave me three ways to do it, and I picked a page of its own. The design doc and the plan are still in the repo under `docs/superpowers/`. After that I cut it down twice: once because the page was too long, once to swap screenshots for the app's logo. The [DuskShift page](/projects/duskshift/) you see now is the third version.
 
-[Superpowers](https://github.com/obra/superpowers) by Jesse Vincent is a Claude Code skill library that adds a fixed process to the agent. Before writing code, it asks what you want and why, writes a short design, turns it into a step-by-step plan with tests first, then builds it and sends the whole branch to a fresh reviewer. It had about 340k stars on GitHub in December 2026.
+If you want it, it's in the official plugin marketplace: `/plugin install superpowers@claude-plugins-official`.
 
-```bash
-/plugin install superpowers@claude-plugins-official
-```
+## Ponytail keeps the diff small
 
-Reach for it on anything bigger than a one-line fix. The questions take about five minutes, which costs less than one rebuild of a page I described badly.
+Agents love to build. Ask for a date picker and you get a date picker library. Ask for a cache and you get a cache class with a config file.
 
-My clearest example is the [DuskShift page](/projects/duskshift/) on this site. DuskShift is a small Rust tray app I wrote to switch Windows 11 between light and dark mode. I wanted it on my portfolio. Superpowers asked who the page was for and offered three approaches. I picked one, and it wrote a design doc for me to approve. The plan that followed started with a failing test that checks every section heading. After the build, a fresh reviewer read the whole branch and came back with a short list of small fixes, and I made them before merging. The spec and the plan both live in the repo under `docs/superpowers/`, so anyone can trace why the page looks the way it does.
+[Ponytail](https://github.com/dietrichgebert/ponytail) by DietrichGebert puts the lazy senior developer from every old office inside the agent. Before it writes code, it asks a few things in order. Does this need to exist? Is it already in the codebase? Does the browser or the standard library already do it? Only after all that does it write the smallest thing that works. It still keeps validation, error handling and a test for anything with real logic in it.
 
-This article went through the same loop: questions, a short design, a plan, and tests that check the title, the links and the word count.
+I caught it working on this post. My blog had no way to render a markdown table, and the normal fix is to pull in a markdown plugin and wire it into the build. Ponytail wrote a five-line component instead. Then I decided the post didn't need a table at all, and deleting five lines took a second.
 
-### Ponytail skill: the shortest diff that works
+The author ran it on 39 tasks and reports code 53% smaller and runs 41% faster, with tests on risky logic going up, not down. I haven't measured mine, but my pull requests got shorter and I stopped reviewing helper files I never asked for.
 
-[Ponytail](https://github.com/dietrichgebert/ponytail) by DietrichGebert is a Claude Code skill that makes the agent think like the laziest senior developer in the room. Before it writes code, it climbs a ladder: does this need to exist, does the codebase already have it, does the standard library or the platform cover it, and only then the minimum code that works. It keeps validation, error handling and tests.
+It installs in two steps: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`.
 
-```bash
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
-```
+## Caveman for the long sessions
 
-Use it on every coding task. It has the biggest effect on the features where an agent likes to over-build: date pickers, caches, config systems, "flexible" abstractions with one caller.
+Some sessions are a checklist: run the tests, fix the one that fails, run them again, check the build. I don't need a paragraph after each step. I need the result.
 
-The author's own benchmark covers 39 tasks in Claude Code, five runs each. Code came out 53% smaller and runs finished 41% faster. Risky logic shipped with a test 98% of the time against 68% without it. My experience matches the direction of those numbers. While I was building this post, I found that the blog has no markdown table support. The usual fix is to install a markdown plugin and wire it into the build. With Ponytail on, the agent wrote a five-line `Table` component and a few CSS rules instead, and the site gained no new dependency.
+[Caveman](https://github.com/juliusbrussee/caveman) by Julius Brussee makes the agent talk like that. The README has a React example where a normal answer takes 63 tokens and the caveman answer is "New object ref each render, so React re-renders. Wrap the prop in `useMemo`." Twenty tokens, same fix. It also trims logs, diffs and test output before the model reads them, which is where long sessions burn most of their budget.
 
-### Caveman skill: fewer tokens, same answer
+I turn it off when I'm learning something new. When I want the agent to walk me through a library I've never touched, I want the full sentences back.
 
-[Caveman](https://github.com/juliusbrussee/caveman) by Julius Brussee is a Claude Code skill that makes the agent answer short. Code, commands and error messages stay exact; the padding around them goes. It also shrinks logs, diffs and test output before the model reads them, which is where long sessions burn most of their tokens.
+`npx @caveman-ai/cli@latest` sets it up, as long as you're on Node 22.13 or newer.
 
-```bash
-npx @caveman-ai/cli@latest
-```
+## Impeccable knows who the site is for
 
-The CLI needs Node.js 22.13 or later. Turn it on for long sessions and for anything where you read the output more than you discuss it: test runs, log digging, refactors with many small steps.
+[Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus is the one I'd keep if I could only have one design skill.
 
-The README gives an example. A normal agent explains a React re-render in 63 tokens. Caveman says "New object ref each render, so React re-renders. Wrap the prop in `useMemo`." in 20. On 32 measured tasks, the project reports sessions 42.9% cheaper. I keep it on when I work through a long checklist with the agent, because I want the result of each step, not a paragraph about it. I switch it off when I want the agent to explain a library I have not used before.
+The first thing it did was ask me questions and write a file called `PRODUCT.md`. Mine says this site is for recruiters, hiring managers and freelance clients, that the whole point is for someone to get in touch, and a short list of things that must never show up here. That file sounds boring. It's the most useful thing in the repo. Every design review since then gets measured against it, so when the agent suggests something clever, the first question is whether it helps a recruiter decide to email me.
 
-## Design skills for Claude Code
+After that you give it a move and a target: critique the pricing cards, make the hero quieter, polish the settings page. Small targets work better than "review my site". When I reworked the contact page, it checked the page at desktop, tablet and phone sizes and showed me a screenshot at each size instead of describing the changes.
 
-### Impeccable skill: a design vocabulary for the agent
+It also has a detector you can run without any AI at all, `npx impeccable detect src/`, which flags the usual generated-looking patterns. Setup is `npx impeccable install`, then `/impeccable init` in your project.
 
-[Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus is a Claude Code skill that gives the agent words for design moves and a way to check its work. It ships 24 commands, such as `critique`, `audit`, `polish`, `bolder` and `quieter`, plus a detector with 63 rules that flags AI-looking patterns without calling a model.
+## Unslop for screens that look generated
 
-```bash
-npx impeccable install
-```
+You know the look. A purple gradient, a glowing card, an emoji in every label, and spacing that changes from one section to the next. It works, and it looks like every other thing built in an afternoon with an AI.
 
-Start with `/impeccable init` once per project. It reads your code, asks what it cannot infer, and writes a `PRODUCT.md` file that every later command reads. Then point a command at one narrow target. "Critique the pricing cards" works much better than "review the site".
+[Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky is built for that screen. It lists everything sloppy first, proposes a direction based on your actual product, and only then starts fixing, in a fixed order: spacing, then color, icons, copy, type, layout, details, visuals and motion. That order makes sense once you see it. Recoloring a screen with broken spacing is wasted work.
 
-My `PRODUCT.md` came from that init step, and it is the most useful page in this repo. It says the site is for recruiters, hiring managers and freelance clients, that success means a visitor gets in touch, and which things must never appear on it. I point every later review at that file. When I reworked the contact page, Impeccable reviewed it at desktop, tablet and mobile sizes and saved a screenshot of each, so I could see each fix instead of trusting a description of it. The detector also runs from the terminal with `npx impeccable detect src/`, which makes it easy to add to CI.
+On this site it doesn't find much, because Impeccable got there first. I keep it for screens I inherit, or quick tools I threw together and later want to show someone. It's also good at saying a screen is fine and leaving it alone, which a lot of design tools can't do.
 
-### Unslop skill: make a screen stop looking generated
+`claude plugin install unslop --marketplace heydamir/unslop`.
 
-[Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky is a Claude Code skill that turns vibecoded, AI-looking UI into a designed interface. It lists every sign of slop first, like purple gradients, glows, emoji labels and uneven spacing, then picks a direction from your product and fixes the screen in passes: spacing, color, icons, copy, type, layout, details, visuals and motion.
+## The GSAP skills, because animation breaks quietly
 
-```bash
-claude plugin install unslop --marketplace heydamir/unslop
-```
+The project section on my homepage scrolls sideways on a desktop. That's GSAP with ScrollTrigger, and it's the kind of code an agent gets almost right. It runs fine on the first page load. Then you move around the site a few times and the scrolling starts to jump, because something never got cleaned up.
 
-Use it on a screen that works but looks like every other AI-built screen. It proposes a direction before it edits anything, so you can steer it at the start, and it tells you when a screen is already fine.
+The [GSAP skills](https://github.com/greensock/gsap-skills) are the official ones from GreenSock, the team behind the library. They teach the agent the patterns GSAP's own docs recommend. In React, that means the `useGSAP` hook, which cleans up after itself, and `gsap.matchMedia()` so the effect only runs where it should. On my homepage, the sideways scroll only runs on wide screens for people who haven't asked their system for reduced motion. Everyone else gets a plain vertical list.
 
-I use Unslop and Impeccable for different jobs. I use Impeccable to set up the project's design context and to review a page against it. I reach for Unslop when I inherit a screen someone generated in a hurry and want it rebuilt with a point of view. It fixes spacing before color and copy before type. AI-built dashboards tend to break on spacing first, and recoloring a screen with bad spacing costs an extra round.
+Since Webflow bought GSAP, every plugin is free, so there's no reason to hold back. `npx skills add https://github.com/greensock/gsap-skills` installs all eight.
 
-### GSAP skills: animation the agent gets right
+## How they fit together
 
-[GSAP skills](https://github.com/greensock/gsap-skills) are the official agent skills from GreenSock, the team behind the GSAP animation library. Eight skills teach the agent the core API, timelines, ScrollTrigger, the plugins, React and other frameworks, and performance rules like animating transforms instead of layout properties.
+On a normal day it goes like this. Superpowers decides what we're building and in what order. Ponytail keeps each piece small. Caveman keeps the noise down while it all runs. When there's a screen involved, Impeccable checks it against `PRODUCT.md`, Unslop gets a look if something feels generated, and the GSAP skills handle anything that moves.
 
-```bash
-npx skills add https://github.com/greensock/gsap-skills
-```
+I skip the design three on days with no UI work. I never skip the first two, because a wrong plan or a bloated diff costs me more time than an ugly button ever has.
 
-Install them if your site uses GSAP or you want it to. Since Webflow bought GSAP, every plugin is free, SplitText and MorphSVG included, so the agent can use the whole toolbox.
+This post went through the same loop, and the first draft still came out wrong. It had a comparison table, a FAQ and a paragraph explaining what a skill is, as if you hadn't been using them all year. I deleted all of it. The skills can keep an agent honest, but you still have to read what it wrote.
 
-The homepage of this site uses GSAP for the project section, which scrolls sideways on desktop. The code uses the `useGSAP` hook and `gsap.matchMedia()`, the pattern the React skill teaches. With that pattern, React kills the animation when you leave the page, and the animation runs only on screens 1041 pixels and wider, for visitors who have not asked for reduced motion. Phones, tablets and reduced-motion users get a normal vertical list. The reveal effects across the site follow the same rule. An agent without the skill often reaches for plain `useEffect` code that forgets to kill its ScrollTrigger instances, and you notice it as jumpy scrolling after a few page changes.
-
-## How the six work together on one task
-
-I run them in a fixed order: process first, then size, then looks.
-
-1. **Superpowers** runs the conversation. On the DuskShift page it asked who the page was for, wrote the design and the plan, and called the final reviewer.
-2. **Ponytail** keeps each step small. The DuskShift page reused the layout pieces from my other case studies, so it needed no new components.
-3. **Caveman** keeps a long build readable, so I see each test result instead of a paragraph about it.
-4. **Impeccable** checks any new screen against `PRODUCT.md`. My site is for recruiters and clients, so a project page says what the thing does before it says how it was built.
-5. **Unslop** comes in when a screen looks generated. On this site it finds little to change, since the design was settled before I installed it.
-6. **GSAP skills** cover any motion, so new animation follows the same reduced-motion and cleanup rules as the old.
-
-Some days I skip the design three. I keep Superpowers and Ponytail on for every task, because a wrong plan or a bloated diff costs me more time than an ugly button.
-
-## Claude Code skills compared
-
-<Table>
-<thead><tr><th>Skill</th><th>What it changes</th><th>Use it when</th><th>Install</th><th>License</th></tr></thead>
-<tbody>
-<tr><td>Superpowers</td><td>Questions, design, plan, tests, review</td><td>Any task bigger than one fix</td><td>Claude plugin marketplace</td><td>MIT</td></tr>
-<tr><td>Ponytail</td><td>Code size and dependencies</td><td>Every coding task</td><td>Plugin marketplace</td><td>MIT</td></tr>
-<tr><td>Caveman</td><td>Answer length and token use</td><td>Long sessions, log and test work</td><td>npx CLI</td><td>Apache-2.0</td></tr>
-<tr><td>Impeccable</td><td>Design commands, review and lint</td><td>Setting up and reviewing a UI</td><td>npx CLI</td><td>Apache-2.0</td></tr>
-<tr><td>Unslop</td><td>Rebuilds AI-looking screens</td><td>A screen that works but looks generated</td><td>Plugin marketplace</td><td>CC BY 4.0</td></tr>
-<tr><td>GSAP skills</td><td>Correct GSAP and ScrollTrigger code</td><td>Any site that animates with GSAP</td><td>npx skills</td><td>MIT</td></tr>
-</tbody>
-</Table>
-
-## Questions people ask about Claude Code skills
-
-### What are the best Claude Code skills?
-
-For building features, Superpowers and Ponytail: one makes the agent ask, plan and test before it codes, and the other keeps each diff small. Caveman cuts token use in long sessions. For interface work, Impeccable reviews a UI against your product brief, Unslop rebuilds AI-looking screens, and the official GSAP skills keep animation code correct.
-
-### What is a Claude Code skill?
-
-A skill is a folder with a `SKILL.md` file. The file holds a name, a description and instructions. Claude Code reads the descriptions of every installed skill and loads the full instructions when your task matches one. Plugins bundle skills with commands and hooks, and you install them with `/plugin install`.
-
-### Do these skills work outside Claude Code?
-
-Most do. Superpowers, Ponytail, Caveman and Impeccable all run in Codex and Gemini CLI, among others. Unslop supports Claude Code, Codex and Google Antigravity. The GSAP skills install with the `skills` CLI, which supports more than 40 agents.
-
-### Do Superpowers and Ponytail conflict?
-
-No. Superpowers decides the process: what to build, in what order, with which tests. Ponytail decides the size of each piece of code inside that process. On the DuskShift page I ran both, and the plan Superpowers wrote still ended up as a diff with no new components.
-
-### Are these skills free?
-
-Yes. All six are open source. Superpowers, Ponytail and the GSAP skills use the MIT license, Caveman and Impeccable use Apache 2.0, and Unslop uses CC BY 4.0, which asks you to credit the author if you reuse it. Caveman has an optional free account for one feature.
-
-### Which one should I install first?
-
-Superpowers, if you build features with an agent. It changes the most about the result. Add Ponytail next, then the design skills when you start on a UI.
-
-## How to start with Claude Code skills
-
-Install Superpowers and Ponytail today and build one small feature with them. Watch how many questions you answer before the first line of code, and how short the diff is at the end. Add the design three when you touch a screen.
-
-If you want to see what these skills produce, look around this site. The [DuskShift page](/projects/duskshift/) went through the whole loop above, the [Stack page](/stack/) lists the rest of my tools, and [How I built this site](/articles/origin/) covers the GSAP rebuild. If you want this way of working on your own project, [get in touch](/contact/).
+If you want to see what came out of all this, the [Stack page](/stack/) lists the rest of my tools and [How I built this site](/articles/origin/) covers the GSAP rebuild. And if you want this way of working on your own project, [get in touch](/contact/).

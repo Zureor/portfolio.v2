@@ -122,14 +122,6 @@ const PostImage = ({ src, alt, width, height, style, ...rest }) => {
   );
 };
 
-// Posts have no GFM, so tables are written as <Table> JSX. Wide ones scroll inside
-// their own box instead of pushing the page sideways.
-const Table = props => (
-  <div className={styles.tableWrap}>
-    <table className={styles.table} {...props} />
-  </div>
-);
-
 const Embed = ({ src }) => {
   return (
     <div className={styles.embed}>
@@ -155,5 +147,4 @@ export const postMarkdown = {
   img: PostImage,
   strong: PostStrong,
   Embed,
-  Table,
 };

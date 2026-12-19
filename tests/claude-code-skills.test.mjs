@@ -44,13 +44,6 @@ const banned = [
   'interestingly',
 ];
 
-test('post tables render inside a scroll box', () => {
-  const md = readFileSync('src/layouts/Post/PostMarkdown.js', 'utf-8');
-  // MDX 2 maps components only for markdown syntax, so posts write <Table> as JSX.
-  assert.match(md, /^\s+Table,\r?$/m);
-  assert.match(md, /styles\.tableWrap/);
-});
-
 test('skills article banner and placeholder exist', () => {
   assert.ok(existsSync('public/static/claude-code-skills.jpg'));
   assert.ok(existsSync('public/static/claude-code-skills-placeholder.jpg'));
@@ -61,7 +54,7 @@ test('skills article: metadata, links, structure, voice', () => {
   const src = readFileSync(postPath, 'utf-8').replace(/\r\n/g, '\n');
   const [, front, body] = src.split(/^---$/m);
 
-  assert.match(front, /^title: The 6 Best Claude Code Skills I Use$/m);
+  assert.match(front, /^title: My Favourite Claude Code Skills Right Now$/m);
   const abstract = front.match(/^abstract: (.+)$/m)[1];
   assert.ok(abstract.length <= 160, `abstract is ${abstract.length} chars`);
   assert.match(abstract, /Claude Code skills/);
@@ -69,8 +62,10 @@ test('skills article: metadata, links, structure, voice', () => {
   assert.match(front, /^banner: \/static\/claude-code-skills\.jpg$/m);
 
   for (const url of repos) assert.ok(body.toLowerCase().includes(url), `missing ${url}`);
-  assert.match(body, /<Table>/);
-  assert.match(body, /^## .*(FAQ|questions)/im);
+  // A personal post, not a report: no tables, no FAQ, no explaining what a skill is.
+  assert.ok(
+    !/<table|<Table|^## .*(FAQ|questions)|what is a (claude code )?skill/im.test(body)
+  );
 
   assert.ok(!body.includes('—'), 'em dash found');
   const lower = body.toLowerCase();
@@ -82,5 +77,5 @@ test('skills article: metadata, links, structure, voice', () => {
     .replace(/<[^>]+>|```[\s\S]*?```/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
-  assert.ok(words.length >= 1700 && words.length <= 2600, `word count ${words.length}`);
+  assert.ok(words.length >= 1100 && words.length <= 2000, `word count ${words.length}`);
 });
