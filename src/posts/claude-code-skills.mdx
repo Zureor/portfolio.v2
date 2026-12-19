@@ -9,13 +9,13 @@ A lot of the code on this site went through Claude Code this year. That includes
 
 Three of them change how I work. The other three change how my stuff looks.
 
-## Superpowers made me slow down
+## Superpowers asks before it builds
 
-I used to open a session, type "add a page for X" and watch the agent build something close to what I meant. Close is expensive. You end up describing the page three more times while it rebuilds.
+My instructions are often vague. I type "add a page for X" with half the details still in my head, and a plain agent fills the gaps with guesses. Some guesses land. The rest I find out about after it has built the wrong thing.
 
 [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent stops that. Before it writes a line, it asks what I want and why, one question at a time. Then it writes a short design, I approve it, it turns that into a plan with the tests first, builds it, and hands the whole branch to a fresh reviewer at the end.
 
-The questions annoyed me at first. They stopped annoying me once I noticed how few pages I was rebuilding.
+Those questions are why I like it. When my request is missing a direction, it asks until the gap is gone, so the guessing happens in a conversation with me instead of in the code.
 
 DuskShift is the best example I have. It's a little Rust tray app I wrote because I wanted Windows 11 to switch between light and dark mode on its own. When I wanted it on my portfolio, Superpowers asked who the page was for, gave me three ways to do it, and I picked a page of its own. The design doc and the plan are still in the repo under `docs/superpowers/`. After that I cut it down twice: once because the page was too long, once to swap screenshots for the app's logo. The [DuskShift page](/projects/duskshift/) you see now is the third version.
 
