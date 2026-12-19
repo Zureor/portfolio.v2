@@ -2,7 +2,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 
 const siteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL;
-const name = 'Shoaib Rana';
+const name = 'Md. Shoaib Rana';
 const twitterHandle = '@evanahmedshoaib';
 const defaultOgImage = `${siteUrl}/social-image.png`;
 
@@ -10,9 +10,9 @@ const person = {
   '@type': 'Person',
   '@id': `${siteUrl}/#person`,
   name,
-  // Never shown: links the CV and the paper's credit ("Rana, M. S.") to this site.
+  // Never shown: other spellings people search for.
   alternateName: [
-    'Md. Shoaib Rana',
+    'Shoaib Rana',
     'Md Shoaib Rana',
     'Shoaib',
     'evanahmedshoaib',

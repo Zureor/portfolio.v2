@@ -48,6 +48,7 @@ export const experience = [
     period: '06/2024 - 07/2025',
     role: 'Course Coordinator & Digital Marketing Executive',
     org: 'IBCS-PRIMAX Software (Bangladesh) Limited',
+    url: 'https://www.ibcs-primax.com/',
     location: 'Dhaka',
     points: [
       'Helped the company qualify as an approved training provider for the IsDB-BISEW IT Scholarship Programme, and won Pragati Life Insurance PLC as a corporate training client.',
@@ -83,6 +84,7 @@ export const experience = [
     period: '11/2021 - 03/2022',
     role: 'Network Engineer (Intern)',
     org: 'IT Bangladesh',
+    url: 'https://itbangladesh.sites.bd/',
     location: 'Dhaka',
     points: [
       'Configured Cisco routers and routing protocols, developed network simulations for scenario testing, and assisted in troubleshooting.',

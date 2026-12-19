@@ -123,3 +123,9 @@
   pointer-events: none;
   mask-image: linear-gradient(to bottom, rgb(0 0 0) 55%, transparent 100%);
 }
+
+/* The source screenshot is 544 px wide; don't blow it up. */
+.duskshiftImage {
+  max-width: 544px;
+  justify-self: center;
+}

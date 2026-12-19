@@ -1,10 +1,10 @@
 # Name search: your off-site checklist
 
-These are the steps only you can do, on your own accounts. Do them once the site changes are live. Your visible name everywhere is **Shoaib Rana**. "Md." stays on the CV only.
+These are the steps only you can do, on your own accounts. Do them once the site changes are live. Your visible name everywhere is **Md. Shoaib Rana**, matching the site and the CV.
 
 ## 1. LinkedIn
 
-- [ ] Set your display name to **Shoaib Rana**.
+- [ ] Set your display name to **Md. Shoaib Rana**.
 - [ ] Contact info → Website: add `https://ev1shoaib.com/` with type **Portfolio**.
 - [ ] Featured: add a link to `https://ev1shoaib.com/`.
 - [ ] Headline: match the site, e.g. "Systems Developer & Data Analyst | Internal tools, live dashboards, PostgreSQL & AWS".
@@ -12,15 +12,15 @@ These are the steps only you can do, on your own accounts. Do them once the site
 
 ## 2. GitHub, X, Facebook, Instagram
 
-- [ ] **GitHub (Zureor):** Name **Shoaib Rana**; Website `https://ev1shoaib.com`.
-- [ ] **X (@evanahmedshoaib):** Name **Shoaib Rana**; Website `ev1shoaib.com`.
-- [ ] **Facebook:** Name **Shoaib Rana**; add the site under Intro → Websites.
-- [ ] **Instagram:** Name **Shoaib Rana**; add the site as a bio link.
+- [ ] **GitHub (Zureor):** Name **Md. Shoaib Rana**; Website `https://ev1shoaib.com`.
+- [ ] **X (@evanahmedshoaib):** Name **Md. Shoaib Rana**; Website `ev1shoaib.com`.
+- [ ] **Facebook:** Name **Md. Shoaib Rana**; add the site under Intro → Websites.
+- [ ] **Instagram:** Name **Md. Shoaib Rana**; add the site as a bio link.
 
 ## 3. ORCID (0009-0003-4017-1920)
 
-- [ ] Published name: **Shoaib Rana**.
-- [ ] Also known as: **Md. Shoaib Rana**. It matches the paper's credit, "Rana, M. S.".
+- [ ] Published name: **Md. Shoaib Rana**.
+- [ ] Also known as: **Shoaib Rana**. The full name matches the paper's credit, "Rana, M. S.".
 - [ ] Works → Add → Search & link → Crossref: import the paper with DOI `10.1109/ICCSC71566.2026.11650312`.
 - [ ] Websites & social links: add `https://ev1shoaib.com/`, your LinkedIn and `https://github.com/Zureor`.
 - [ ] Set your profile visibility to **Everyone**.
