@@ -13,6 +13,7 @@
   font-size: 0.85em;
   padding: 0.1em 0.35em;
   background: rgb(var(--rgbText) / 0.08);
+  overflow-wrap: anywhere;
 }
 
 /* Two screenshots side by side; they stack on phones. The source images are
@@ -39,4 +40,14 @@
 
 .panelShot {
   max-width: 544px;
+}
+
+/* The settings panels are the biggest screenshots, so on wider screens their pair
+   steps out of the narrow text column, centred on it, to show them at full size. */
+.widePair {
+  /* Never closer than 160 px to either window edge, so it clears the side nav. */
+  @media (width >= 1024px) {
+    align-self: center;
+    width: min(calc(2 * 544px + var(--spaceL)), calc(100vw - 320px));
+  }
 }

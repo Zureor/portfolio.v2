@@ -87,7 +87,7 @@ export const github = () => {
     <Fragment>
       <Meta
         title="Other Projects"
-        description="Tools built for PAC-D’s clients, including the Matalan carton price calculator and label generator, plus university and freelance work: an events platform, a storefront, a library system and a grades dashboard, plus DuskShift, a Windows theme switcher written in Rust."
+        description="Tools I built for PAC-D’s clients, DuskShift (a Rust theme switcher for Windows), and university and freelance work: an events platform, a store and more."
       />
       <ProjectContainer>
         <HyperspeedBackground />

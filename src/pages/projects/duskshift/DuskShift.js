@@ -21,6 +21,7 @@ import {
   ProjectTextRow,
 } from 'layouts/Project';
 import { Fragment } from 'react';
+import { classes } from 'utils/style';
 import styles from './DuskShift.module.css';
 
 const title = 'DuskShift';
@@ -37,12 +38,12 @@ const Sub = ({ children }) => (
   </ProjectSectionHeading>
 );
 
-const Pair = ({ images, className }) => (
-  <div className={styles.pair}>
+const Pair = ({ images, className, wide }) => (
+  <div className={classes(styles.pair, wide && styles.widePair)}>
     {images.map(({ src, placeholder, alt, width }) => (
       <Image
         key={alt}
-        className={`${styles.shot} ${className}`}
+        className={classes(styles.shot, className)}
         srcSet={[src, src]}
         placeholder={placeholder}
         alt={alt}
@@ -62,7 +63,7 @@ export const DuskShift = () => {
           '@type': 'CreativeWork',
           name: title,
           description,
-          url: repoUrl,
+          sameAs: repoUrl,
           creator: { '@id': `${process.env.NEXT_PUBLIC_WEBSITE_URL}/#person` },
         }}
       />
@@ -71,7 +72,7 @@ export const DuskShift = () => {
           title={title}
           description={description}
           roles={roles}
-          url="https://github.com/Zureor/Duskshift"
+          url={repoUrl}
           linkLabel="View on GitHub"
         />
         <ProjectSection padding="top">
@@ -257,6 +258,7 @@ export const DuskShift = () => {
               </ProjectSectionText>
               <Pair
                 className={styles.panelShot}
+                wide
                 images={[
                   {
                     src: panelLight,
