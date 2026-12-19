@@ -24,8 +24,8 @@ import student_dashboard from 'assets/projects/excel_dashboard.webp';
 import student_dashboard_placeholder from 'assets/projects/excel_dashboard-placeholder.jpg';
 import student_dashboard_back from 'assets/projects/excel_dashboard_back.webp';
 import student_dashboard_back_placeholder from 'assets/projects/excel_dashboard_back-placeholder.jpg';
-import duskshiftPanelPlaceholder from 'assets/duskshift/panel-dark-placeholder.jpg';
-import duskshiftPanel from 'assets/duskshift/panel-dark.webp';
+import duskshiftIconPlaceholder from 'assets/duskshift/icon-placeholder.jpg';
+import duskshiftIcon from 'assets/duskshift/icon.webp';
 import { Footer } from 'components/Footer';
 import { Image } from 'components/Image';
 import { Meta } from 'components/Meta';
@@ -209,10 +209,10 @@ export const github = () => {
               </ProjectSectionText>
             </ProjectTextRow>
             <Image
-              srcSet={[duskshiftPanel, duskshiftPanel]}
-              placeholder={duskshiftPanelPlaceholder}
-              alt="DuskShift settings panel in dark mode, styled like a Windows 11 quick-settings panel."
-              sizes="544px"
+              srcSet={[duskshiftIcon, duskshiftIcon]}
+              placeholder={duskshiftIconPlaceholder}
+              alt="DuskShift app icon: a landscape split between sunset and night, circled by two arrows."
+              sizes="200px"
               className={styles.duskshiftImage}
             />
           </ProjectSectionContent>

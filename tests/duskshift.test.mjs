@@ -10,7 +10,7 @@ const sectionHeadings = [
   'The problem',
   'What DuskShift does',
   'How it works',
-  'What it deliberately doesn&#8217;t do',
+  'A native look',
   'Built with',
 ];
 const subHeadings = [
@@ -19,7 +19,6 @@ const subHeadings = [
   'Switching the theme',
   'Changing the wallpaper, with a fade',
   'Rainmeter',
-  'A native look',
   'Keeping your settings safe',
 ];
 
@@ -47,6 +46,9 @@ test('DuskShift page carries the write-up and links to GitHub', () => {
   );
   assert.ok(!page.includes('../README.md'));
   assert.ok(!page.includes('demo.webp'));
+  assert.ok(!page.includes('deliberately'), 'the "doesn\'t do" section is cut');
+  // Panels overlap back to front, like the Zahoor page.
+  assert.match(page, /className=\{styles\.sidebarImages\}/);
 });
 
 test('DuskShift schema keeps the page URL and links the repo with sameAs', () => {
@@ -64,6 +66,11 @@ test('long code names can wrap on narrow phones', () => {
 test('Other Projects links to DuskShift, between Matalan Tools Hub and CampusHub', () => {
   const other = readFileSync('src/pages/projects/github/github.js', 'utf-8');
   assert.match(other, /href="\/projects\/duskshift"/);
+  assert.match(other, /assets\/duskshift\/icon\.webp/);
+  assert.ok(
+    !other.includes('assets/duskshift/panel-dark'),
+    'use the icon, not a screenshot'
+  );
   const tools = other.indexOf('>Matalan Tools Hub<');
   const dusk = other.indexOf('>DuskShift<');
   const campus = other.indexOf('>SEU CampusHub<');

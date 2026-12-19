@@ -17,7 +17,7 @@
 }
 
 /* Two screenshots side by side; they stack on phones. The source images are
-   only 396–544 px wide, so they never scale past that. */
+   only 396 px wide, so they never scale past that. */
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -38,16 +38,47 @@
   max-width: 396px;
 }
 
-.panelShot {
-  max-width: 544px;
+/* "A native look": text beside the two panels, which overlap back to front
+   like the Zahoor page's phone screenshots. */
+.columns {
+  margin: 20px 0 60px;
 }
 
-/* The settings panels are the biggest screenshots, so on wider screens their pair
-   steps out of the narrow text column, centred on it, to show them at full size. */
-.widePair {
-  /* Never closer than 160 px to either window edge, so it clears the side nav. */
-  @media (width >= 1024px) {
-    align-self: center;
-    width: min(calc(2 * 544px + var(--spaceL)), calc(100vw - 320px));
+.columnText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sidebarImages {
+  display: grid;
+  grid-template-columns: repeat(6, [col] 1fr);
+  align-items: center;
+
+  @media (--mediaTablet) {
+    padding: 0 80px;
+    margin-top: 60px;
+  }
+
+  @media (--mediaMobile) {
+    padding: 0 20px;
+    margin-top: 40px;
+  }
+}
+
+.sidebarImage {
+  &:first-child {
+    grid-column: col 1 / span 4;
+    grid-row: 1;
+    position: relative;
+    top: 5%;
+    opacity: 0.4;
+  }
+
+  &:last-child {
+    grid-column: col 3 / span 4;
+    grid-row: 1;
+    position: relative;
+    top: -5%;
   }
 }
