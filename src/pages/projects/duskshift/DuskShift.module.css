@@ -4,40 +4,6 @@
   color: var(--colorTextBody);
 }
 
-.subheading {
-  margin-top: var(--spaceXL);
-}
-
-.code {
-  font-family: var(--monoFontStack);
-  font-size: 0.85em;
-  padding: 0.1em 0.35em;
-  background: rgb(var(--rgbText) / 0.08);
-  overflow-wrap: anywhere;
-}
-
-/* Two screenshots side by side; they stack on phones. The source images are
-   only 396 px wide, so they never scale past that. */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spaceL);
-  justify-items: center;
-  margin-top: var(--spaceXL);
-
-  @media (--mediaMobile) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.shot {
-  width: 100%;
-}
-
-.menuShot {
-  max-width: 396px;
-}
-
 /* "A native look": text beside the two panels, which overlap back to front
    like the Zahoor page's phone screenshots. */
 .columns {

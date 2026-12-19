@@ -185,8 +185,8 @@ export const github = () => {
           </ProjectSectionContent>
         </ProjectSection>
         <ProjectSection light>
-          <ProjectSectionContent>
-            <ProjectTextRow>
+          <ProjectSectionColumns centered className={styles.columns}>
+            <div className={styles.sidebarImagesText}>
               <ProjectSectionHeading>DuskShift</ProjectSectionHeading>
               <ProjectSectionText>
                 Switching Windows between light and dark took three tools: one for the
@@ -207,7 +207,7 @@ export const github = () => {
                   View project
                 </Button>
               </ProjectSectionText>
-            </ProjectTextRow>
+            </div>
             <Image
               srcSet={[duskshiftIcon, duskshiftIcon]}
               placeholder={duskshiftIconPlaceholder}
@@ -215,7 +215,7 @@ export const github = () => {
               sizes="200px"
               className={styles.duskshiftImage}
             />
-          </ProjectSectionContent>
+          </ProjectSectionColumns>
         </ProjectSection>
         <ProjectSection>
           <ProjectSectionContent>
