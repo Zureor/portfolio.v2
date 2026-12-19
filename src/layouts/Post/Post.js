@@ -89,7 +89,7 @@ export const Post = ({
                   <Text className={styles.dateText} data-visible={visible}>
                     By{' '}
                     <RouterLink href="/about_me/" rel="author">
-                      Shoaib Rana
+                      Md. Shoaib Rana
                     </RouterLink>{' '}
                     &middot; <time dateTime={date}>{formatDate(date)}</time>
                     {updated && (

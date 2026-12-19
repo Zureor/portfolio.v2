@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Recruiters and hiring managers evaluating Shoaib Rana for developer and data roles, and freelance clients with a project in mind. Both count equally. They arrive from a CV, LinkedIn or a shared link, skim projects, and decide whether to get in touch.
+Recruiters and hiring managers evaluating Md. Shoaib Rana for developer and data roles, and freelance clients with a project in mind. Both count equally. They arrive from a CV, LinkedIn or a shared link, skim projects, and decide whether to get in touch.
 
 ## Product Purpose
 
