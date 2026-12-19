@@ -1,17 +1,16 @@
-import menuDarkPlaceholder from 'assets/duskshift/menu-dark-placeholder.jpg';
-import menuDark from 'assets/duskshift/menu-dark.webp';
-import menuLightPlaceholder from 'assets/duskshift/menu-light-placeholder.jpg';
-import menuLight from 'assets/duskshift/menu-light.webp';
 import panelDarkPlaceholder from 'assets/duskshift/panel-dark-placeholder.jpg';
 import panelDark from 'assets/duskshift/panel-dark.webp';
 import panelLightPlaceholder from 'assets/duskshift/panel-light-placeholder.jpg';
 import panelLight from 'assets/duskshift/panel-light.webp';
+import backgroundPlaceholder from 'assets/duskshift/background-placeholder.jpg';
+import background from 'assets/duskshift/background.webp';
 import { Footer } from 'components/Footer';
 import { Image } from 'components/Image';
 import { Link } from 'components/Link';
 import { List, ListItem } from 'components/List';
 import { Meta } from 'components/Meta';
 import {
+  ProjectBackground,
   ProjectContainer,
   ProjectHeader,
   ProjectSection,
@@ -22,7 +21,7 @@ import {
   ProjectTextRow,
 } from 'layouts/Project';
 import { Fragment } from 'react';
-import { classes, media } from 'utils/style';
+import { media } from 'utils/style';
 import styles from './DuskShift.module.css';
 
 const title = 'DuskShift';
@@ -30,29 +29,6 @@ const description =
   'Light by day, dark by night. A tiny Windows 11 tray app I built because I needed it: it switches the theme, wallpaper and Rainmeter skins together.';
 const roles = ['Rust', 'Win32', 'Interface Design'];
 const repoUrl = 'https://github.com/Zureor/Duskshift';
-
-const C = ({ children }) => <code className={styles.code}>{children}</code>;
-
-const Sub = ({ children }) => (
-  <ProjectSectionHeading className={styles.subheading} level={4} as="h3">
-    {children}
-  </ProjectSectionHeading>
-);
-
-const Pair = ({ images, className }) => (
-  <div className={styles.pair}>
-    {images.map(({ src, placeholder, alt, width }) => (
-      <Image
-        key={alt}
-        className={classes(styles.shot, className)}
-        srcSet={[src, src]}
-        placeholder={placeholder}
-        alt={alt}
-        sizes={`${width}px`}
-      />
-    ))}
-  </div>
-);
 
 export const DuskShift = () => {
   return (
@@ -69,6 +45,12 @@ export const DuskShift = () => {
         }}
       />
       <ProjectContainer>
+        <ProjectBackground
+          src={background}
+          srcSet={`${background.src} 1024w`}
+          placeholder={backgroundPlaceholder}
+          opacity={0.8}
+        />
         <ProjectHeader
           title={title}
           description={description}
@@ -153,130 +135,6 @@ export const DuskShift = () => {
           </ProjectSectionContent>
         </ProjectSection>
         <ProjectSection>
-          <ProjectSectionContent>
-            <ProjectTextRow>
-              <ProjectSectionHeading>How it works</ProjectSectionHeading>
-
-              <Sub>Two processes, one exe</Sub>
-              <ProjectSectionText>
-                The part that runs all day and the part you look at are kept apart.
-              </ProjectSectionText>
-              <List className={styles.list}>
-                <ListItem>
-                  <strong>The tray</strong> is a plain Win32 program: a hidden window, a
-                  tray icon and a few timers. It has no UI framework loaded, which is why
-                  it can idle at well under 1 MB.
-                </ListItem>
-                <ListItem>
-                  <strong>The settings panel</strong> is the same <C>duskshift.exe</C>,
-                  started again with <C>--settings</C>. It uses{' '}
-                  <Link href="https://slint.dev/">Slint</Link> to draw a Windows 11 style
-                  panel. It runs only while it&#8217;s open (around 5 MB), and closing it
-                  gives all of that memory back.
-                </ListItem>
-              </List>
-              <ProjectSectionText>
-                The two talk through a handful of Windows messages: the panel saves{' '}
-                <C>settings.toml</C> and tells the tray to reload it.
-              </ProjectSectionText>
-              <Pair
-                className={styles.menuShot}
-                images={[
-                  {
-                    src: menuLight,
-                    placeholder: menuLightPlaceholder,
-                    width: 396,
-                    alt: 'DuskShift tray menu in light mode: mode, switch times, wallpaper, Rainmeter and settings.',
-                  },
-                  {
-                    src: menuDark,
-                    placeholder: menuDarkPlaceholder,
-                    width: 396,
-                    alt: 'The same DuskShift tray menu in dark mode.',
-                  },
-                ]}
-              />
-
-              <Sub>Waiting without polling</Sub>
-              <ProjectSectionText>
-                The tray never checks the time in a loop. It works out when the next
-                switch is due, sets a single Windows timer for that moment, and sleeps.
-              </ProjectSectionText>
-              <ProjectSectionText>
-                Laptops make that harder: they sleep, wake up hours later, change time
-                zone, or have their clock adjusted. So the tray also wakes up when Windows
-                reports that the machine resumed, the display came back on, or the clock
-                changed. Each time, it asks &#8220;which theme should be on right
-                now?&#8221; and fixes things if needed. If you closed the lid at 6 PM and
-                opened it at 9 PM, you get dark mode straight away.
-              </ProjectSectionText>
-              <ProjectSectionText>
-                Sunrise and sunset times are calculated on your machine from your latitude
-                and longitude. There is no weather service and no network call. Detect
-                location uses Windows&#8217; own location service once, and you can type
-                the coordinates instead.
-              </ProjectSectionText>
-
-              <Sub>Switching the theme</Sub>
-              <ProjectSectionText>
-                Windows keeps two values in the registry: one for apps (including File
-                Explorer) and one for the system (taskbar and Start). DuskShift sets both,
-                then broadcasts the same &#8220;colour settings changed&#8221; message
-                Windows sends itself, so open apps and the taskbar repaint at once. If you
-                change the theme somewhere else, for example in Windows Settings, the tray
-                notices and its icon follows.
-              </ProjectSectionText>
-
-              <Sub>Changing the wallpaper, with a fade</Sub>
-              <ProjectSectionText>
-                The usual way to set a wallpaper swaps it instantly. DuskShift uses an
-                older Windows interface (<C>IActiveDesktop</C>) and first sends the
-                desktop a little-known message that turns on the same cross-fade the
-                Windows slideshow uses. The new wallpaper fades in instead of snapping. If
-                a future Windows update drops that message, the wallpaper simply snaps
-                again; nothing breaks.
-              </ProjectSectionText>
-
-              <Sub>Rainmeter</Sub>
-              <ProjectSectionText>
-                Rainmeter can save a whole arrangement of skins as a <em>layout</em>. You
-                save one called <C>DuskLight</C> and one called <C>DuskDark</C> (or pick
-                your own names), and DuskShift tells Rainmeter to load the matching layout
-                on each switch. For skins that should slide or change colour smoothly
-                instead of jumping, the{' '}
-                <Link href="https://github.com/Zureor/Duskshift#tip-slide-and-recolour-a-rainmeter-skin-with-the-theme">
-                  README
-                </Link>{' '}
-                has a skin snippet that follows the theme by itself.
-              </ProjectSectionText>
-
-              <Sub>Keeping your settings safe</Sub>
-              <ProjectSectionText>
-                Settings live in one plain-text file,{' '}
-                <C>%APPDATA%\DuskShift\settings.toml</C>. DuskShift is careful with it:
-              </ProjectSectionText>
-              <List className={styles.list}>
-                <ListItem>
-                  Saves are atomic: it writes a new file and swaps it in, so a crash
-                  can&#8217;t leave half a file.
-                </ListItem>
-                <ListItem>
-                  A file it can&#8217;t parse is kept as <C>settings.toml.bak</C> instead
-                  of being thrown away.
-                </ListItem>
-                <ListItem>
-                  A file that&#8217;s locked by another program is never overwritten.
-                </ListItem>
-                <ListItem>
-                  A change from the tray menu re-reads the file and changes only that one
-                  setting, so it can&#8217;t undo something you just saved in the settings
-                  panel.
-                </ListItem>
-              </List>
-            </ProjectTextRow>
-          </ProjectSectionContent>
-        </ProjectSection>
-        <ProjectSection light>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.columnText}>
               <ProjectSectionHeading>A native look</ProjectSectionHeading>
@@ -305,7 +163,7 @@ export const DuskShift = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-        <ProjectSection>
+        <ProjectSection light>
           <ProjectSectionContent>
             <ProjectTextRow>
               <ProjectSectionHeading>Built with</ProjectSectionHeading>

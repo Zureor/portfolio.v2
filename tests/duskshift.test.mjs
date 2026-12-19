@@ -9,17 +9,8 @@ const pagePath = 'src/pages/projects/duskshift/DuskShift.js';
 const sectionHeadings = [
   'The problem',
   'What DuskShift does',
-  'How it works',
   'A native look',
   'Built with',
-];
-const subHeadings = [
-  'Two processes, one exe',
-  'Waiting without polling',
-  'Switching the theme',
-  'Changing the wallpaper, with a fade',
-  'Rainmeter',
-  'Keeping your settings safe',
 ];
 
 test('DuskShift page carries the write-up and links to GitHub', () => {
@@ -36,16 +27,10 @@ test('DuskShift page carries the write-up and links to GitHub', () => {
       `missing section heading: ${heading}`
     );
   }
-  for (const heading of subHeadings) {
-    assert.ok(page.includes(`<Sub>${heading}</Sub>`), `missing sub-heading: ${heading}`);
-  }
-  assert.ok(
-    page.includes(
-      'github.com/Zureor/Duskshift#tip-slide-and-recolour-a-rainmeter-skin-with-the-theme'
-    )
-  );
   assert.ok(!page.includes('../README.md'));
   assert.ok(!page.includes('demo.webp'));
+  assert.ok(!page.includes('How it works'), 'the "How it works" section is cut');
+  assert.match(page, /<ProjectBackground[\s\S]*?src=\{background\}/);
   assert.ok(!page.includes('deliberately'), 'the "doesn\'t do" section is cut');
   // Panels overlap back to front, like the Zahoor page.
   assert.match(page, /className=\{styles\.sidebarImages\}/);
@@ -55,12 +40,6 @@ test('DuskShift schema keeps the page URL and links the repo with sameAs', () =>
   const page = readFileSync(pagePath, 'utf-8');
   assert.ok(!/\burl: repoUrl/.test(page), 'schema url must stay the page URL');
   assert.match(page, /sameAs: repoUrl/);
-});
-
-test('long code names can wrap on narrow phones', () => {
-  const css = readFileSync('src/pages/projects/duskshift/DuskShift.module.css', 'utf-8');
-  const code = css.match(/\.code\s*\{[^}]*\}/)?.[0] ?? '';
-  assert.match(code, /overflow-wrap:\s*anywhere/);
 });
 
 test('Other Projects links to DuskShift, between Matalan Tools Hub and CampusHub', () => {
@@ -78,6 +57,8 @@ test('Other Projects links to DuskShift, between Matalan Tools Hub and CampusHub
     tools > -1 && dusk > tools && campus > dusk,
     'DuskShift section out of place'
   );
+  // The icon sits beside the text, not below it.
+  assert.match(other.slice(tools, campus), /ProjectSectionColumns/);
 });
 
 test('Other Projects search snippet fits and mentions DuskShift once', () => {
