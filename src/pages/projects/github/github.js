@@ -24,6 +24,8 @@ import student_dashboard from 'assets/projects/excel_dashboard.webp';
 import student_dashboard_placeholder from 'assets/projects/excel_dashboard-placeholder.jpg';
 import student_dashboard_back from 'assets/projects/excel_dashboard_back.webp';
 import student_dashboard_back_placeholder from 'assets/projects/excel_dashboard_back-placeholder.jpg';
+import duskshiftPanelPlaceholder from 'assets/duskshift/panel-dark-placeholder.jpg';
+import duskshiftPanel from 'assets/duskshift/panel-dark.webp';
 import { Footer } from 'components/Footer';
 import { Image } from 'components/Image';
 import { Meta } from 'components/Meta';
@@ -85,7 +87,7 @@ export const github = () => {
     <Fragment>
       <Meta
         title="Other Projects"
-        description="Tools built for PAC-D’s clients, including the Matalan carton price calculator and label generator, plus university and freelance work: an events platform, a storefront, a library system and a grades dashboard."
+        description="Tools built for PAC-D’s clients, including the Matalan carton price calculator and label generator, plus university and freelance work: an events platform, a storefront, a library system and a grades dashboard, plus DuskShift, a Windows theme switcher written in Rust."
       />
       <ProjectContainer>
         <HyperspeedBackground />
@@ -185,6 +187,39 @@ export const github = () => {
         <ProjectSection light>
           <ProjectSectionContent>
             <ProjectTextRow>
+              <ProjectSectionHeading>DuskShift</ProjectSectionHeading>
+              <ProjectSectionText>
+                Switching Windows between light and dark took three tools: one for the
+                theme, one for the wallpaper, and Rainmeter by hand. I wanted one, light
+                enough to run next to Docker and my code editors, so I built it.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                It switches at sunset, on a schedule or with one click, idles at about 0.6
+                MB of RAM, works offline and never needs admin rights. Written in Rust.
+              </ProjectSectionText>
+              <ProjectSectionText>
+                <Button
+                  secondary
+                  iconHoverShift
+                  icon="chevronRight"
+                  href="/projects/duskshift"
+                >
+                  View project
+                </Button>
+              </ProjectSectionText>
+            </ProjectTextRow>
+            <Image
+              srcSet={[duskshiftPanel, duskshiftPanel]}
+              placeholder={duskshiftPanelPlaceholder}
+              alt="DuskShift settings panel in dark mode, styled like a Windows 11 quick-settings panel."
+              sizes="544px"
+              className={styles.duskshiftImage}
+            />
+          </ProjectSectionContent>
+        </ProjectSection>
+        <ProjectSection>
+          <ProjectSectionContent>
+            <ProjectTextRow>
               <ProjectSectionHeading>SEU CampusHub</ProjectSectionHeading>
               <ProjectSectionText>
                 An events platform for Southeast University. Students find and register
@@ -209,7 +244,7 @@ export const github = () => {
             />
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection>
+        <ProjectSection light>
           <ProjectSectionContent>
             <ProjectTextRow>
               <ProjectSectionHeading>Zahoor</ProjectSectionHeading>
@@ -237,7 +272,7 @@ export const github = () => {
             />
           </ProjectSectionContent>
         </ProjectSection>
-        <ProjectSection light>
+        <ProjectSection>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.sidebarImages}>
               <Image
@@ -278,7 +313,7 @@ export const github = () => {
             </div>
           </ProjectSectionColumns>
         </ProjectSection>
-        <ProjectSection>
+        <ProjectSection light>
           <ProjectSectionColumns centered className={styles.columns}>
             <div className={styles.imagesText}>
               <ProjectSectionHeading>Student Dashboard</ProjectSectionHeading>
