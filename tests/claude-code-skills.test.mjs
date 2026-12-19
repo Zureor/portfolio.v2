@@ -58,7 +58,7 @@ test('skills article banner and placeholder exist', () => {
 
 test('skills article: metadata, links, structure, voice', () => {
   assert.ok(existsSync(postPath), `${postPath} missing`);
-  const src = readFileSync(postPath, 'utf-8');
+  const src = readFileSync(postPath, 'utf-8').replace(/\r\n/g, '\n');
   const [, front, body] = src.split(/^---$/m);
 
   assert.match(front, /^title: The 6 Best Claude Code Skills I Use$/m);
