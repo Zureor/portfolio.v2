@@ -76,6 +76,8 @@ export const Meta = ({
   const url = `${siteUrl}${asPath.split(/[?#]/)[0]}`;
   let titleText = name;
   if (title) titleText = nameFirst ? `${name} – ${title}` : `${title} – ${name}`;
+  // Search results cut titles past ~60 characters: drop the name, keep the page's own words.
+  if (titleText.length > 60) titleText = title;
   const descriptionText = description.replace(/\s+/g, ' ').trim();
 
   const pageNodes = [].concat(schema || []).map(node => ({
@@ -102,8 +104,8 @@ export const Meta = ({
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:alt" content={titleText} />
       <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1280" />
-      <meta property="og:image:height" content="675" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
 
       <meta property="og:title" content={titleText} />
       <meta property="og:site_name" content={name} />

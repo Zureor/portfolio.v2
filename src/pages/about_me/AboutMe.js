@@ -58,8 +58,9 @@ import usesBackground from 'assets/uses-background.mp4';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const title = 'About Me';
-// The summary's first sentence: a full sentence that fits a meta description.
-const description = summary.slice(0, summary.indexOf('. ') + 1);
+// Not the summary's first sentence: the homepage already uses that one.
+const description =
+  'About Md. Shoaib Rana: experience in systems, analytics and automation, published research in explainable machine learning, and qualifications.';
 // Kept distinct from the profile copy below so the page does not open by saying
 // the same sentence twice.
 const headline =

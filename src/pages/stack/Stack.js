@@ -171,7 +171,10 @@ const KeyedRow = ({ item }) => (
 
 export const Stack = () => (
   <Fragment>
-    <Meta title="Stack: Tools, Models & Hardware" description={description} />
+    <Meta
+      title="Stack: Tools, Models & Hardware"
+      description="The tools, models and machines I actually run day to day: agents, models and providers, development, design and 3D tools, and hardware."
+    />
     <ProjectContainer className={styles.stack}>
       <ProjectBackground
         src={{ src: usesBackground }}

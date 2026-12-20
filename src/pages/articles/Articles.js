@@ -175,7 +175,7 @@ export const Articles = ({ posts, featured }) => {
     <article className={styles.articles}>
       <Meta
         title="Articles"
-        description="A collection of technical design and development articles. May contain incoherent ramblings."
+        description="Articles by Md. Shoaib Rana on Claude Code skills, AI assistants, DeepSeek and the US economy, advanced programming concepts, and how this site was built."
       />
       <Section className={styles.content}>
         {!isSingleColumn && (

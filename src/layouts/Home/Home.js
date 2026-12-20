@@ -215,7 +215,7 @@ export const Home = () => {
             buttonLink="/projects/liminal"
             model={{
               type: 'laptop',
-              alt: 'liminal project page',
+              alt: 'liminal project page: a Python library that calibrates LLM judges against human labels',
               textures: [
                 {
                   srcSet: [liminalTexture, liminalTextureLarge],
@@ -235,7 +235,7 @@ export const Home = () => {
             buttonLink="/projects/github"
             model={{
               type: 'laptop',
-              alt: 'GitHub projects showcase',
+              alt: 'Illustration of code panels on a glowing cube beneath the GitHub logo',
               textures: [
                 {
                   srcSet: [github, github],

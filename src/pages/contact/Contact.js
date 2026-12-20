@@ -87,7 +87,7 @@ export const Contact = () => {
     <Section className={styles.contact}>
       <Meta
         title="Contact"
-        description="Contact Md. Shoaib Rana about developer and data roles: email, CV, GitHub, LinkedIn or a message."
+        description="Contact Md. Shoaib Rana about developer and data roles or freelance projects. Based in Dhaka, Bangladesh. Send a message, email or download the CV."
       />
       <Transition unmount in={!complete} timeout={1600}>
         {(visible, status) => {

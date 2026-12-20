@@ -279,14 +279,14 @@ export const github = () => {
                 className={styles.sidebarImage}
                 srcSet={[ulms_back, ulms_back]}
                 placeholder={ulms_back_placeholder}
-                alt="University Library Management System, back view."
+                alt="University Library Management System Important Contacts page, listing phone numbers and emails by purpose."
                 sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
               />
               <Image
                 className={styles.sidebarImage}
                 srcSet={[ulms, ulms]}
                 placeholder={ulms_placeholder}
-                alt="University Library Management System interface."
+                alt="University Library Management System sign-in page with User ID and password fields."
                 sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
               />
             </div>
@@ -339,7 +339,7 @@ export const github = () => {
                 className={styles.sidebarImage}
                 srcSet={[student_dashboard_back, student_dashboard_back]}
                 placeholder={student_dashboard_back_placeholder}
-                alt="Student Dashboard in Excel, data sheet view."
+                alt="Student Dashboard Subjects sheet in Excel: courses with credits and type, and a grade-to-point table."
                 sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
               />
               <Image
