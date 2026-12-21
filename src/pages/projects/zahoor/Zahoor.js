@@ -37,7 +37,7 @@ export const Zahoor = () => {
     <Fragment>
       <Meta
         title="Zahoor: Fashion E-commerce Website"
-        description="Archived case study: the mobile-first WordPress and WooCommerce store I built for Zahoor, a Bangladeshi fashion boutique that has since closed, plus a product-management app design."
+        description="Archived case study: the WordPress and WooCommerce store I built for Zahoor, a now-closed Bangladeshi fashion boutique, plus a product-management app design."
         schema={{
           '@type': 'CreativeWork',
           name: title,
@@ -108,7 +108,7 @@ export const Zahoor = () => {
             <Image
               srcSet={[sliceSlides, sliceSlides]}
               placeholder={sliceSlidesPlaceholder}
-              alt="Interface of a category."
+              alt="Zahoor Co-ord Set category page with a product grid, price filter and product search."
               sizes={`(max-width: ${media.mobile}px) 500px, (max-width: ${media.tablet}px) 800px, 1000px`}
             />
           </ProjectSectionContent>

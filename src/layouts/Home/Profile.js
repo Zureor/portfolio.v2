@@ -121,7 +121,7 @@ export const Profile = ({ id, visible, sectionRef }) => {
                   <div
                     className={styles.veil}
                     role="img"
-                    aria-label="Overdressed as always."
+                    aria-label="Portrait of Md. Shoaib Rana, overdressed as always."
                   >
                     <DitherVeil
                       src={profileImgLarge.src}
@@ -147,7 +147,7 @@ export const Profile = ({ id, visible, sectionRef }) => {
                     placeholder={profileImgPlaceholder}
                     srcSet={[profileImg, profileImgLarge]}
                     sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
-                    alt="Overdressed as always."
+                    alt="Portrait of Md. Shoaib Rana, overdressed as always."
                   />
                 )}
                 <svg

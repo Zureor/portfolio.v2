@@ -146,7 +146,7 @@ export const Navbar = () => {
         scroll={false}
         data-navbar-item
         className={styles.logo}
-        aria-label="Shoaib,"
+        aria-label="Shoaib, home"
         onClick={handleMobileNavClick}
       >
         <Monogram highlight />

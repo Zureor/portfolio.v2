@@ -33,7 +33,10 @@ function addPage(page) {
   if (route.includes('[') || route.includes('404')) return;
 
   // next.config uses `trailingSlash: true`, so list the final URLs, not the redirecting ones
-  return urlEntry(route.endsWith('/') ? route : `${route}/`, lastCommitDate(page));
+  // A page's content lives beside its .page.js (the homepage's in layouts/Home),
+  // so date the folder, not the thin entry file.
+  const source = route === '/' ? 'src/layouts/Home' : page.replace(/\/[^/]+$/, '');
+  return urlEntry(route.endsWith('/') ? route : `${route}/`, lastCommitDate(source));
 }
 
 async function addPost(post) {

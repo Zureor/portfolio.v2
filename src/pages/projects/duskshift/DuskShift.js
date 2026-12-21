@@ -35,7 +35,7 @@ export const DuskShift = () => {
     <Fragment>
       <Meta
         title="DuskShift: Windows 11 Theme Switcher"
-        description="DuskShift, a Rust tray app I built for Windows 11: it switches the theme, wallpaper and Rainmeter skins at sunset, on a schedule or with one click, and idles at about 0.6 MB of RAM."
+        description="DuskShift, a Rust tray app for Windows 11 that switches the theme, wallpaper and Rainmeter skins at sunset, on a schedule or with one click."
         schema={{
           '@type': 'CreativeWork',
           name: title,

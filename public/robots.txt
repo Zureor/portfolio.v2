@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Netlify's function endpoints (the site's only server paths). /_next/ stays open: pages need it to render.
+Disallow: /.netlify/
 
 Sitemap: https://ev1shoaib.com/sitemap.xml
